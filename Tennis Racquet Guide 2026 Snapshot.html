@@ -1,0 +1,2366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tennis Racquet Guide: 2026 Snapshot</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+  :root {
+    --bg: #f7f5f0;
+    --surface: #ffffff;
+    --border: #e0dbd0;
+    --text: #1a1814;
+    --muted: #7a756a;
+    --ezone: #1d5fa8;
+    --ezone-light: #e8f0fb;
+    --vcore: #c0392b;
+    --vcore-light: #fdecea;
+    --percept: #1a7a4a;
+    --percept-light: #e8f7ef;
+    --astrel: #6b5ea8;
+    --astrel-light: #f0eefb;
+    --accent: #e8a020;
+    --row-alt: #faf9f6;
+    --shadow: 0 2px 12px rgba(0,0,0,0.07);
+    --pure-drive: #1a5eb8;
+    --pure-drive-light: #e6effc;
+    --pure-aero: #c47a00;
+    --pure-aero-light: #fdf3e0;
+    --pure-strike: #2a7a2a;
+    --pure-strike-light: #e8f5e8;
+    --speed: #1a1a1a;
+    --speed-light: #f0f0f0;
+    --radical: #8b1a1a;
+    --radical-light: #fdecea;
+    --prestige: #6b1a6b;
+    --prestige-light: #f5eaf5;
+    --extreme: #b8a000;
+    --extreme-light: #fffbe0;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 13px;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .page-header {
+    background: var(--text);
+    color: #fff;
+    padding: 28px 32px 20px;
+    display: flex;
+    align-items: flex-end;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .page-header h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    letter-spacing: 2px;
+    line-height: 1;
+    color: #fff;
+  }
+  .page-header h1 span { color: var(--accent); }
+  .header-sub {
+    font-size: .8rem;
+    color: rgba(255,255,255,.5);
+    font-weight: 300;
+    letter-spacing: .5px;
+    padding-bottom: 4px;
+  }
+
+  /* ── CONTROLS ── */
+  .controls {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow);
+  }
+  .controls label { font-size: .75rem; color: var(--muted); font-weight: 500; text-transform: uppercase; letter-spacing: .5px; }
+  .controls select, .controls input[type=text] {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-size: .8rem;
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    outline: none;
+  }
+  .controls select:focus, .controls input:focus { border-color: var(--accent); }
+  .sep { width: 1px; height: 20px; background: var(--border); margin: 0 4px; }
+
+  /* Save/Restore */
+  .save-area {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  #save-code-box {
+    font-family: 'DM Mono', monospace;
+    font-size: .72rem;
+    padding: 5px 8px;
+    border: 1px solid var(--percept);
+    border-radius: 6px;
+    background: var(--percept-light);
+    width: 200px;
+    resize: none;
+    height: 30px;
+    line-height: 1.2;
+    color: var(--text);
+  }
+  #restore-input {
+    width: 160px;
+    font-family: 'DM Mono', monospace;
+  }
+  .btn {
+    padding: 5px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    font-size: .78rem;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    background: var(--surface);
+    color: var(--text);
+    transition: background .15s;
+  }
+  .btn:hover { background: var(--bg); }
+  .btn-primary { background: var(--ezone); color: #fff; border-color: var(--ezone); }
+  .btn-primary:hover { background: #174d8a; }
+
+  /* ── TABLE WRAPPER ── */
+  .table-wrap {
+    overflow-x: auto;
+    overflow-y: auto;
+    max-height: calc(100vh - 130px);
+    padding: 16px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--surface);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    min-width: 1100px;
+  }
+
+  thead th {
+    background: var(--text);
+    color: rgba(255,255,255,.85);
+    font-size: .72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .6px;
+    padding: 10px 10px;
+    text-align: left;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  thead th:hover { color: var(--accent); }
+  thead th.sorted-asc::after { content: ' ▲'; font-size: .6rem; }
+  thead th.sorted-desc::after { content: ' ▼'; font-size: .6rem; }
+
+  tbody tr { border-bottom: 1px solid var(--border); transition: background .1s; }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:nth-child(even) { background: var(--row-alt); }
+  tbody tr:hover { background: #f0ece4; }
+  tbody tr.hidden { display: none; }
+
+  td {
+    padding: 9px 10px;
+    vertical-align: middle;
+    font-size: .82rem;
+    white-space: nowrap;
+  }
+
+  /* ── SERIES BADGE ── */
+  .series-badge {
+    display: inline-block;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: .85rem;
+    letter-spacing: 1px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    min-width: 68px;
+    text-align: center;
+  }
+  .badge-ezone  { background: var(--ezone-light);  color: var(--ezone);  border: 1px solid #b8d0f0; }
+  .badge-vcore  { background: var(--vcore-light);  color: var(--vcore);  border: 1px solid #f0b8b5; }
+  .badge-percept{ background: var(--percept-light); color: var(--percept); border: 1px solid #a8d8be; }
+  .badge-astrel { background: var(--astrel-light); color: var(--astrel); border: 1px solid #c8c0e8; }
+  .badge-pure-drive  { background: var(--pure-drive-light);  color: var(--pure-drive);  border: 1px solid #b0c8f0; }
+  .badge-pure-aero   { background: var(--pure-aero-light);   color: var(--pure-aero);   border: 1px solid #e8c870; }
+  .badge-pure-strike { background: var(--pure-strike-light);  color: var(--pure-strike); border: 1px solid #90c890; }
+  .badge-speed    { background: var(--speed-light);    color: var(--speed);    border: 1px solid #ccc; }
+  .badge-radical  { background: var(--radical-light);  color: var(--radical);  border: 1px solid #e8b0b0; }
+  .badge-prestige { background: var(--prestige-light); color: var(--prestige); border: 1px solid #d8a0d8; }
+  .badge-extreme  { background: var(--extreme-light);  color: var(--extreme);  border: 1px solid #e8d800; }
+
+  /* ── LEVEL BADGES ── */
+  .level-pip {
+    display: inline-block;
+    font-size: .7rem;
+    padding: 2px 7px;
+    border-radius: 10px;
+    font-weight: 600;
+  }
+  .level-beginner     { background: #e8f7ef; color: var(--percept); }
+  .level-intermediate { background: #fff4e0; color: #b06000; }
+  .level-advanced     { background: #fdecea; color: var(--vcore); }
+
+  /* ── STYLE BADGE ── */
+  .style-badge {
+    font-size: .72rem;
+    padding: 2px 7px;
+    border-radius: 10px;
+    background: #f0ece4;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  /* ── COLUMN TOOLTIP ── */
+  .col-tip {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .tip-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.18);
+    color: rgba(255,255,255,.7);
+    font-size: .6rem;
+    font-weight: 700;
+    cursor: default;
+    flex-shrink: 0;
+    line-height: 1;
+  }
+  .col-tip .tip-box {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1a1814;
+    border: 1px solid #444;
+    color: rgba(255,255,255,.88);
+    font-size: .72rem;
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: 0;
+    padding: 9px 12px;
+    border-radius: 7px;
+    width: 220px;
+    white-space: normal;
+    line-height: 1.5;
+    z-index: 200;
+    box-shadow: 0 4px 16px rgba(0,0,0,.35);
+    pointer-events: none;
+  }
+  .col-tip .tip-box::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-bottom: 5px solid #444;
+  }
+  .col-tip:hover .tip-box { display: block; }
+  .tip-box strong { color: var(--accent); display: block; margin-bottom: 3px; font-size: .73rem; }
+  .tip-range { display: flex; justify-content: space-between; margin-top: 5px; padding-top: 5px; border-top: 1px solid rgba(255,255,255,.1); font-size: .68rem; color: rgba(255,255,255,.5); }
+
+  /* ── LEGEND PANEL ── */
+  .legend-bar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 16px;
+    font-size: .76rem;
+  }
+  .legend-toggle {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 0;
+    cursor: pointer;
+    color: var(--muted);
+    font-weight: 500;
+    user-select: none;
+    width: fit-content;
+  }
+  .legend-toggle:hover { color: var(--text); }
+  .legend-toggle .chevron { font-size: .65rem; transition: transform .2s; }
+  .legend-toggle.open .chevron { transform: rotate(90deg); }
+  .legend-body {
+    display: none;
+    padding-bottom: 12px;
+    display: none;
+  }
+  .legend-body.open { display: block; }
+  .legend-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+  .legend-card {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 11px 13px;
+    background: var(--bg);
+  }
+  .legend-card h4 {
+    font-size: .72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    color: var(--accent);
+    margin-bottom: 5px;
+  }
+  .legend-card p { color: var(--muted); line-height: 1.5; margin-bottom: 6px; }
+  .legend-scale {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: .7rem;
+  }
+  .legend-scale-row {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+  .ls-label { font-weight: 600; color: var(--text); min-width: 80px; }
+  .ls-desc { color: var(--muted); }
+
+  /* ── ENDORSER ── */
+  .endorser {
+    display: inline-block;
+    font-size: .68rem;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 10px;
+    background: #f0ece4;
+    color: #4a4540;
+    white-space: nowrap;
+    margin: 1px 2px 1px 0;
+  }
+  .td-endorser { white-space: normal; min-width: 110px; }
+
+
+  /* ── COMPARE ── */
+  .cmp-btn {
+    background: none;
+    border: 1.5px solid var(--border);
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: .65rem;
+    font-weight: 700;
+    color: var(--muted);
+    padding: 2px 6px;
+    transition: all .15s;
+    white-space: nowrap;
+  }
+  .cmp-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .cmp-btn.in-compare { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  .tab-btn.compare-tab { position: relative; }
+  .cmp-count {
+    display: none;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 10px;
+    font-size: .65rem;
+    font-weight: 700;
+    padding: 1px 6px;
+    margin-left: 4px;
+  }
+  .cmp-count.has-count { display: inline; }
+
+  /* Compare panel */
+  #cmp-panel { padding: 0 16px 32px; }
+  .cmp-empty { text-align: center; padding: 48px; color: var(--muted); font-size: .9rem; }
+  .cmp-hint  { text-align: center; color: var(--muted); font-size: .78rem; padding: 8px 0 20px; }
+
+  .cmp-table-wrap { overflow-x: auto; margin-bottom: 32px; }
+  .cmp-table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: .8rem;
+  }
+  .cmp-table th, .cmp-table td {
+    padding: 9px 14px;
+    border: 1px solid var(--border);
+    text-align: center;
+    vertical-align: middle;
+  }
+  .cmp-table .spec-label {
+    text-align: left;
+    font-weight: 600;
+    color: var(--muted);
+    font-size: .72rem;
+    text-transform: uppercase;
+    letter-spacing: .4px;
+    background: var(--bg);
+    white-space: nowrap;
+    width: 130px;
+  }
+  .cmp-table thead th {
+    background: var(--surface);
+    font-weight: 700;
+    font-size: .82rem;
+    border-bottom: 2px solid var(--border);
+  }
+  .cmp-table .cmp-model-name { font-weight: 700; font-size: .85rem; }
+  .cmp-table .cmp-series-cell { padding-top: 4px; padding-bottom: 4px; }
+
+  /* diff highlights */
+  .diff-best  { background: #e8f5e8; color: #1a7a2a; font-weight: 700; }
+  .diff-worst { background: #fff3e0; color: #b85000; }
+  .diff-same  { background: transparent; }
+  .diff-note  { font-size: .68rem; color: var(--muted); display: block; }
+
+  /* remove button in header */
+  .cmp-remove {
+    display: block;
+    font-size: .65rem;
+    color: var(--muted);
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 2px 6px;
+    margin: 4px auto 0;
+    border-radius: 4px;
+  }
+  .cmp-remove:hover { background: #fdecea; color: #c0392b; }
+
+  /* radar chart */
+  .cmp-radar-wrap {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+  .radar-container { text-align: center; }
+  .radar-container h4 { font-size: .8rem; color: var(--muted); margin-bottom: 8px; font-weight: 600; }
+  canvas.radar-canvas { display: block; margin: 0 auto; }
+
+  .cmp-section-title {
+    font-size: .72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .6px;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 6px;
+    margin-bottom: 16px;
+  }
+
+  /* ── STAR ── */
+  .star-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    opacity: .25;
+    transition: opacity .15s, transform .15s;
+    padding: 0 2px;
+  }
+  .star-btn:hover { opacity: .6; transform: scale(1.2); }
+  .star-btn.starred { opacity: 1; }
+
+  /* ── PRICE ── */
+  .price { font-family: 'DM Mono', monospace; font-size: .78rem; color: var(--text); }
+  .price a { color: var(--ezone); text-decoration: none; font-weight: 600; }
+  .price a:hover { text-decoration: underline; }
+
+  /* ── NUMBER CELLS ── */
+  .num { font-family: 'DM Mono', monospace; font-size: .78rem; text-align: center; }
+  #racquetTable td:nth-child(11), #favTable td:nth-child(11) { text-align: center; }
+  #racquetTable td:nth-child(12), #favTable td:nth-child(12) { text-align: center; }
+
+  /* ── TABS ── */
+  .tabs {
+    display: flex;
+    gap: 0;
+    padding: 12px 16px 0;
+    border-bottom: 2px solid var(--border);
+    background: var(--bg);
+  }
+  .tab-btn {
+    padding: 8px 18px;
+    font-size: .8rem;
+    font-weight: 600;
+    border: 2px solid transparent;
+    border-bottom: none;
+    border-radius: 6px 6px 0 0;
+    background: none;
+    cursor: pointer;
+    color: var(--muted);
+    position: relative;
+    bottom: -2px;
+    transition: color .15s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .tab-btn.active {
+    border-color: var(--border);
+    border-bottom-color: var(--bg);
+    background: var(--bg);
+    color: var(--text);
+  }
+  .tab-btn .tab-count {
+    font-size: .68rem;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 8px;
+    padding: 1px 5px;
+    margin-left: 4px;
+    display: none;
+  }
+  .tab-btn .tab-count.has-count { display: inline; }
+
+  /* ── FAVORITES TAB ── */
+  #fav-panel { display: none; }
+  #fav-panel.active { display: block; }
+  #main-panel.hidden { display: none; }
+  #bab-panel { display: none; }
+  #bab-panel.visible { display: block; }
+  #head-panel { display: none; }
+  #head-panel.visible { display: block; }
+  #cmp-panel { display: none; }
+  #cmp-panel.visible { display: block; }
+
+  .fav-empty {
+    text-align: center;
+    padding: 60px;
+    color: var(--muted);
+    font-size: .9rem;
+  }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <h1>TENNIS RACQUET GUIDE <span>2026 SNAPSHOT</span></h1>
+  <div class="header-sub">2023–26 Full Lineup · Yonex · Babolat · Head</div>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('main', this)">Yonex</button>
+  <button class="tab-btn" onclick="switchTab('babolat', this)">Babolat</button>
+  <button class="tab-btn" onclick="switchTab('head', this)">Head</button>
+  <button class="tab-btn compare-tab" id="cmp-tab-btn" onclick="switchTab('compare', this)">⚖ Compare <span class="cmp-count" id="cmp-count">0</span></button>
+  <button class="tab-btn" id="fav-tab-btn" onclick="switchTab('fav', this)">⭐ My Favorites <span class="tab-count" id="fav-count">0</span></button>
+</div>
+
+<!-- CONTROLS -->
+<div class="controls">
+  <label>Series</label>
+  <select id="filter-series" onchange="applyActiveFilters()">
+    <option value="">All</option>
+    <option value="EZONE">EZONE</option>
+    <option value="VCORE">VCORE</option>
+    <option value="PERCEPT">PERCEPT</option>
+    <option value="ASTREL">ASTREL</option>
+    <option value="Pure Drive">Pure Drive</option>
+    <option value="Pure Aero">Pure Aero</option>
+    <option value="Pure Strike">Pure Strike</option>
+    <option value="Speed">Speed</option>
+    <option value="Radical">Radical</option>
+    <option value="Prestige">Prestige</option>
+    <option value="Extreme">Extreme</option>
+
+  </select>
+
+  <div class="sep"></div>
+  <label>Head Size</label>
+  <select id="filter-head" onchange="applyActiveFilters()">
+    <option value="">All</option>
+    <option value="95">95 in²</option>
+    <option value="97">97 in²</option>
+    <option value="98">98 in²</option>
+    <option value="100">100 in²</option>
+    <option value="105">105 in²</option>
+    <option value="115">115 in²</option>
+    <option value="99">99 in²</option>
+    <option value="102">102 in²</option>
+    <option value="105">105 in²</option>
+    <option value="120">120 in²</option>
+  </select>
+
+  <div class="sep"></div>
+  <label>Level</label>
+  <select id="filter-level" onchange="applyActiveFilters()">
+    <option value="">All</option>
+    <option value="Beginner">Beginner</option>
+    <option value="Intermediate">Intermediate</option>
+    <option value="Advanced">Advanced</option>
+  </select>
+
+  <div class="sep"></div>
+  <label>Style</label>
+  <select id="filter-style" onchange="applyActiveFilters()">
+    <option value="">All</option>
+    <option value="Power">Power</option>
+    <option value="Spin">Spin</option>
+    <option value="Control">Control</option>
+    <option value="All-court">All-court</option>
+  </select>
+
+  <div class="sep"></div>
+  <label>Search</label>
+  <input type="text" id="search-box" placeholder="model name…" oninput="applyActiveFilters()">
+
+  <div class="sep"></div>
+  <label>Pro Endorser</label>
+  <select id="filter-endorser" onchange="applyActiveFilters()">
+    <option value="">All</option>
+    <option value="Ben Shelton">Ben Shelton</option>
+    <option value="Carlos Alcaraz">Carlos Alcaraz</option>
+    <option value="Casper Ruud">Casper Ruud</option>
+    <option value="Denis Shapovalov">Denis Shapovalov</option>
+    <option value="Elena Rybakina">Elena Rybakina</option>
+    <option value="Frances Tiafoe">Frances Tiafoe</option>
+    <option value="G.M. Perricard">G.M. Perricard</option>
+    <option value="Hubert Hurkacz">Hubert Hurkacz</option>
+    <option value="Iga Swiatek">Iga Swiatek</option>
+    <option value="Jannik Sinner">Jannik Sinner</option>
+    <option value="Jasmine Paolini">Jasmine Paolini</option>
+    <option value="Jessica Pegula">Jessica Pegula</option>
+    <option value="Leylah Fernandez">Leylah Fernandez</option>
+    <option value="M. Berrettini">M. Berrettini</option>
+    <option value="M. Vondrousova">M. Vondrousova</option>
+    <option value="Madison Keys">Madison Keys</option>
+    <option value="Naomi Osaka">Naomi Osaka</option>
+    <option value="Novak Djokovic">Novak Djokovic</option>
+    <option value="S. Kenin">S. Kenin</option>
+    <option value="Stan Wawrinka">Stan Wawrinka</option>
+    <option value="Tomas Machac">Tomas Machac</option>
+    <option value="Tommy Paul">Tommy Paul</option>
+  </select>
+
+  <div class="save-area">
+    <textarea id="save-code-box" readonly placeholder="Star racquets → code appears here" onclick="this.select()" title="Copy to save favorites"></textarea>
+    <input type="text" id="restore-input" class="btn" placeholder="Paste code…" style="background:var(--bg)">
+    <button class="btn btn-primary" onclick="applyCode(document.getElementById('restore-input').value)">Restore</button>
+  </div>
+</div>
+
+<!-- LEGEND PANEL -->
+<div class="legend-bar">
+  <div class="legend-toggle" id="legend-toggle" onclick="toggleLegend()">
+    <span class="chevron">▶</span> Spec Guide: Balance · Stiffness · Swing Weight
+  </div>
+  <div class="legend-body" id="legend-body">
+    <div class="legend-grid">
+
+      <div class="legend-card">
+        <h4>Balance (pts)</h4>
+        <p>Where the weight sits along the racquet's length. Measured in points head-light (HL) or head-heavy (HH) from the center of the frame.</p>
+        <div class="legend-scale">
+          <div class="legend-scale-row"><span class="ls-label">≥ +4 HH</span><span class="ls-desc">Very head-heavy — maximum power, more swing momentum, less arm-friendly</span></div>
+          <div class="legend-scale-row"><span class="ls-label">Even – +3 HH</span><span class="ls-desc">Slight head-heavy — beginner/game-improvement feel</span></div>
+          <div class="legend-scale-row"><span class="ls-label">−1 to −5 HL</span><span class="ls-desc">Mildly head-light — all-court versatility, good balance of power and control</span></div>
+          <div class="legend-scale-row"><span class="ls-label">−6 to −9+ HL</span><span class="ls-desc">Very head-light — precise, maneuverable, preferred by advanced/control players</span></div>
+        </div>
+      </div>
+
+      <div class="legend-card">
+        <h4>Stiffness (RA)</h4>
+        <p>Frame flex measured on the Babolat RDC machine (Racquet Diagnostic Center). Higher RA = stiffer frame = more power and less arm-friendliness.</p>
+        <div class="legend-scale">
+          <div class="legend-scale-row"><span class="ls-label">≤ 60 RA</span><span class="ls-desc">Very flexible — excellent feel and arm comfort, less power</span></div>
+          <div class="legend-scale-row"><span class="ls-label">61–65 RA</span><span class="ls-desc">Moderately flexible — good feel, control-oriented, arm-friendly</span></div>
+          <div class="legend-scale-row"><span class="ls-label">66–69 RA</span><span class="ls-desc">Medium stiff — balanced power and feel; the typical Yonex range</span></div>
+          <div class="legend-scale-row"><span class="ls-label">70+ RA</span><span class="ls-desc">Stiff — high power, harder on the arm; use with caution if injury-prone</span></div>
+        </div>
+      </div>
+
+      <div class="legend-card">
+        <h4>Swing Weight</h4>
+        <p>Resistance to rotation during a swing, measured in kg·cm². Higher swing weight = more plow-through and stability, but requires a bigger swing.</p>
+        <div class="legend-scale">
+          <div class="legend-scale-row"><span class="ls-label">≤ 285</span><span class="ls-desc">Very maneuverable — easy to swing fast, less punch through ball</span></div>
+          <div class="legend-scale-row"><span class="ls-label">286–305</span><span class="ls-desc">Light-moderate — good for all-court players, women, and juniors</span></div>
+          <div class="legend-scale-row"><span class="ls-label">306–320</span><span class="ls-desc">Moderate — solid plow-through for competitive rec and intermediate players</span></div>
+          <div class="legend-scale-row"><span class="ls-label">321–335+</span><span class="ls-desc">High — maximum stability and depth; requires strong, full strokes</span></div>
+        </div>
+      </div>
+
+      <div class="legend-card">
+        <h4>Beam Width (mm)</h4>
+        <p>Frame thickness at its widest point. Thicker beams deflect less at impact, generating more power. Thinner beams flex more, producing better feel and control.</p>
+        <div class="legend-scale">
+          <div class="legend-scale-row"><span class="ls-label">≤ 21mm</span><span class="ls-desc">Very thin — max feel, flex, and control (e.g. Percept 97/97D)</span></div>
+          <div class="legend-scale-row"><span class="ls-label">22–23mm</span><span class="ls-desc">Moderate — balanced power and feel (e.g. VCORE 98, EZONE 98)</span></div>
+          <div class="legend-scale-row"><span class="ls-label">24–25mm</span><span class="ls-desc">Thick — power-oriented, good for all-court players (e.g. EZONE 100)</span></div>
+          <div class="legend-scale-row"><span class="ls-label">26mm+</span><span class="ls-desc">Very thick — maximum power and stability (e.g. ASTREL 115/120)</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- MAIN TABLE PANEL -->
+<div id="main-panel">
+<div class="table-wrap">
+<table id="racquetTable">
+<thead>
+<tr>
+  <th></th>
+  <th style="width:36px"></th>
+  <th onclick="sortTable(1)">Series</th>
+  <th onclick="sortTable(2)">Model</th>
+  <th onclick="sortTable(3)" style="text-align:center">Year</th>
+  <th onclick="sortTable(4)" style="text-align:center">Head (in²)</th>
+  <th onclick="sortTable(5)" style="text-align:center">Length (in)</th>
+  <th onclick="sortTable(6)" style="text-align:center">Weight (g)</th>
+  <th onclick="sortTable(7)" style="text-align:center"><span class="col-tip">Balance (pts)<span class="tip-icon">?</span><span class="tip-box"><strong>Balance</strong>Where the weight sits. Negative = head-light (HL) = more control &amp; maneuverability. Positive = head-heavy (HH) = more power. Click the Spec Guide below for full scale.<span class="tip-range"><span>−9 HL = player's</span><span>+6 HH = power</span></span></span></span></th>
+  <th onclick="sortTable(8)" style="text-align:center"><span class="col-tip">Stiffness (RA)<span class="tip-icon">?</span><span class="tip-box"><strong>Stiffness (RA)</strong>Frame flex on Babolat RDC scale. Lower = more flex = better feel &amp; arm comfort. Higher = stiffer = more power but harder on arm.<span class="tip-range"><span>60 = very flexible</span><span>70+ = very stiff</span></span></span></span></th>
+  <th onclick="sortTable(9)" style="text-align:center"><span class="col-tip">Swing Weight<span class="tip-icon">?</span><span class="tip-box"><strong>Swing Weight (kg·cm²)</strong>Resistance to rotation during a swing. Higher = more plow-through &amp; stability but needs a bigger, stronger swing.<span class="tip-range"><span>~270 = very light</span><span>335+ = very heavy</span></span></span></span></th>
+  <th onclick="sortTable(10)" style="text-align:center"><span class="col-tip">Beam (mm)<span class="tip-icon">?</span><span class="tip-box"><strong>Beam Width (mm)</strong>Frame thickness at its widest point. Thicker = more power &amp; stiffness. Thinner = more feel &amp; control.<span class="tip-range"><span>≤21mm = control</span><span>26mm+ = power</span></span></span></span></th>
+  <th onclick="sortTable(11)" style="text-align:center">String Pattern</th>
+  <th onclick="sortTable(12)">Level</th>
+  <th onclick="sortTable(13)">Style</th>
+  <th onclick="sortTable(14)">MSRP</th>
+  <th>Best Price</th>
+  <th>Pro Endorser</th>
+  <th>Notes</th>
+</tr>
+</thead>
+<tbody id="racquetBody">
+
+<!-- ══════════════════════════════════════════════════ EZONE ══ -->
+<tr data-series="EZONE" data-level="Beginner Intermediate Advanced" data-style="Power All-court" data-head="100">
+  <td><button class="star-btn" data-racquet="ezone-100" onclick="toggleFav(this)">⭐</button></td><td><button class="cmp-btn" data-racquet="ezone-100" onclick="toggleCompare(this)" title="Add to compare">+CMP</button></td>
+  <td><span class="series-badge badge-ezone">EZONE</span></td>
+  <td><a href="https://us.yonex.com/products/ezone-100" target="_blank" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px dotted currentColor">EZONE 100</a></td>
+  <td class="num">2025</td>
+  <td class="num">100</td>
+  <td class="num">27.0</td>
+  <td class="num">300</td>
+  <td class="num">-7 HL</td>
+  <td class="num">67</td>
+  <td class="num">315</td>
+  <td class="num">26</td><td>16×19</td>
+  <td><span class="level-pip level-beginner">Beg</span> <span class="level-pip level-intermediate">Int</span> <span class="level-pip level-advanced">Adv</span></td>
+  <td><span class="style-badge">All-court</span></td>
+  <td class="price">$270</td>
+  <td class="price"><a href="https://www.tennis-warehouse.com/Yonex_EZONE_100_2025/descpageRCYONEX-EZ10BB.html" target="_blank">TW →</a></td>
+  <td class="td-endorser"><span class="endorser">Casper Ruud</span><span class="endorser">Naomi Osaka</span></td><td>Flagship EZONE. Extra-large sweet spot, arm-friendly all-court frame.</td>
+</tr>
+
+<tr data-series="EZONE" data-level="Advanced" data-style="Power All-court" data-head="100">
+  <td><button class="star-btn" data-racquet="ezone-100plus" onclick="toggleFav(this)">⭐</button></td><td><button class="cmp-btn" data-racquet="ezone-100plus" onclick="toggleCompare(this)" title="Add to compare">+CMP</button></td>
+  <td><span class="series-badge badge-ezone">EZONE</span></td>
+  <td><a href="https://us.yonex.com/products/ezone-100-plus" target="_blank" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px dotted currentColor">EZONE 100+</a></td>
+  <td class="num">2025</td>
+  <td class="num">100</td>
+  <td class="num">27.5</td>
+  <td class="num">300</td>
+  <td class="num">-3 HL</td>
+  <td class="num">67</td>
+  <td class="num">322</td>
+  <td class="num">26</td><td>16×19</td>
+  <td><span class="level-pip level-advanced">Adv</span></td>
+  <td><span class="style-badge">Power</span></td>
+  <td class="price">$280</td>
+  <td class="price"><a href="https://www.tennis-warehouse.com/Yonex_EZONE_100_Plus_Racquet/descpageTENNIS-YEZ100P.html" target="_blank">TW →</a></td>
+  <td class="td-endorser"><span style="color:var(--muted);font-size:.72rem">—</span></td><td>Extended handle (+0.5 in) for extra leverage on serves and groundstrokes.</td>
+</tr>
+
+<tr data-series="EZONE" data-level="Beginner Intermediate" data-style="Power All-court" data-head="100">
+  <td><button class="star-btn" data-racquet="ezone-100l" onclick="toggleFav(this)">⭐</button></td><td><button class="cmp-btn" data-racquet="ezone-100l" onclick="toggleCompare(this)" title="Add to compare">+CMP</button></td>
+  <td><span class="series-badge badge-ezone">EZONE</span></td>
+  <td><a href="https://us.yonex.com/products/ezone-100-l" target="_blank" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px dotted currentColor">EZONE 100L</a></td>
+  <td class="num">2025</td>
+  <td class="num">100</td>
+  <td class="num">27.0</td>
+  <td class="num">285</td>
+  <td class="num">-3 HL</td>
+  <td class="num">69</td>
+  <td class="num">302</td>
+  <td class="num">26</td><td>16×19</td>
+  <td><span class="level-pip level-beginner">Beg</span> <span class="level-pip level-intermediate">Int</span></td>
+  <td><span class="style-badge">All-court</span></td>
+  <td class="price">$270</td>
+  <td class="price"><a href="https://www.tennis-warehouse.com/Yonex_EZONE_100L_2025/descpageRCYONEX-EZ1LBB.html" target="_blank">TW →</a></td>
+  <td class="td-endorser"><span style="color:var(--muted);font-size:.72rem">—</span></td><td>Lighter version of EZONE 100 (285g). Great for women and senior juniors.</td>
+</tr>
+
+<tr data-series="EZONE" data-level="Beginner Intermediate" data-style="Spin All-court" data-head="100">
+  <td><button class="star-btn" data-racquet="ezone-100sl" onclick="toggleFav(this)">⭐</button></td><td><button class="cmp-btn" data-racquet="ezone-100sl" onclick="toggleCompare(this)" title="Add to compare">+CMP</button></td>
+  <td><span class="series-badge badge-ezone">EZONE</span></td>
+  <td><a href="https://us.yonex.com/products/ezone-100-sl" target="_blank" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px dotted currentColor">EZONE 100SL</a></td>
+  <td class="num">2025</td>
+  <td class="num">100</td>
+  <td class="num">27.0</td>
+  <td class="num">270</td>
+  <td class="num">-4 HL</td>
+  <td class="num">68</td>
+  <td class="num">291</td>
+  <td class="num">26</td><td>16×18</td>
+  <td><span class="level-pip level-beginner">Beg</span> <span class="level-pip level-intermediate">Int</span></td>
+  <td><span class="style-badge">All-court</span></td>
+  <td class="price">$270</td>
+  <td class="price"><a href="https://www.tennis-warehouse.com/Yonex_EZONE_100_SL_2025/descpageRCYONEX-EZ1SLB.html" target="_blank">TW →</a></td>
+  <td class="td-endorser"><span style="color:var(--muted);font-size:.72rem">—</span></td><td>Super light (270g). Most maneuverable EZONE. Unique 16×18 spin pattern.</td>
+</tr>
+
+<tr data-series="EZONE" data-level="Beginner" data-style="Power" data-head="105">
+  <td><button class="star-btn" data-racquet="ezone-105" onclick="toggleFav(this)">⭐</button></td><td><button class="cmp-btn" data-racquet="ezone-105" onclick="toggleCompare(this)" title="Add to compare">+CMP</button></td>
+  <td><span class="series-badge badge-ezone">EZONE</span></td>
+  <td><a href="https://us.yonex.com/products/ezone-105" target="_blank" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px dotted currentColor">EZONE 105</a></td>
+  <td class="num">2025</td>
+  <td class="num">105</td>
+  <td class="num">27.0</td>
+  <td class="num">280</td>
+  <td class="num">-1 HL</td>
+  <td class="num">68</td>
+  <td class="num">295</td>
+  <td class="num">26</td><td>16×19</td>
+  <td><span class="level-pip level-beginner">Beg</span></td>
+  <td><span class="style-badge">Power</span></td>
+  <td class="price">$230</td>
+  <td class="price"><a href="https://www.tennis-warehouse.com/Yonex_EZONE_105_Racquet/descpageTENNIS-YEZ105.html" target="_blank">TW →</a></td>
+  <td class="td-endorser"><span style="color:var(--muted);font-size:.72rem">—</span></td><td>Large 105 in² head. Arm-friendly, great for compact strokes and doubles.</td>
+</tr>
+
+<tr data-series="EZONE" data-level="Beginner" data-style="Power" data-head="115">
+  <td><button class="star-btn" data-racquet="ezone-115" onclick="toggleFav(this)">⭐</button></td><td><button class="cmp-btn" data-racquet="ezone-115" onclick="toggleCompare(this)" title="Add to compare">+CMP</button></td>
+  <td><span class="series-badge badge-ezone">EZONE</span></td>
+  <td><a href="https://us.yonex.com/products/ezone-115" target="_blank" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px dotted currentColor">EZONE 115</a></td>
+  <td class="num">2025</td>
+  <td class="num">115</td>
+  <td class="num">27.5</td>
+  <td class="num">280</td>
+  <td class="num">+2 HH</td>
+  <td class="num">66</td>
+  <td class="num">285</td>
+  <td class="num">28</td><td>16×18</td>
+  <td><span class="level-pip level-beginner">Beg</span></td>
+  <td><span class="style-badge">Power</span></td>
+  <td class="price">$230</td>
+  <td class="price"><a href="https://www.tennis-warehouse.com/Yonex_EZONE_115_Racquet/descpageTENNIS-YEZ115.html" target="_blank">TW →</a></td>
+  <td class="td-endorser"><span style="color:var(--muted);font-size:.72rem">—</span></td><td>Most powerful and comfortable EZONE. Ideal for beginners and doubles at net.</td>
+</tr>
+
+<tr data-series="EZONE" data-level="Intermediate Advanced" data-style="Control All-court" data-head="98">
+  <td><button class="star-btn" data-racquet="ezone-98" onclick="toggleFav(this)">⭐</button></td><td><button class="cmp-btn" data-racquet="ezone-98" onclick="toggleCompare(this)" title="Add to compare">+CMP</button></td>
+  <td><span class="series-badge badge-ezone">EZONE</span></td>
+  <td><a href="https://us.yonex.com/products/ezone-98" target="_blank" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px dotted currentColor">EZONE 98</a></td>
+  <td class="num">2025</td>
+  <td class="num">98</td>
+  <td class="num">27.0</td>
+  <td class="num">305</td>
+  <td class="num">-9 HL</td>
+  <td class="num">65</td>
+  <td class="num">320</td>
+  <td class="num">24</td><td>16×19</td>
+  <td><span class="level-pip level-intermediate">Int</span> <span class="level-pip level-advanced">Adv</span></td>
+  <td><span class="style-badge">Control</span></td>
+  <td class="price">$270</td>
+  <td class="price"><a href="https://www.tennis-warehouse.com/Yonex_EZONE_98_2025/descpageRCYONEX-EZ98BB.html" target="_blank">TW →</a></td>
+  <td class="td-endorser"><span class="endorser">Madison Keys</span><span class="endorser">Ben Shelton</span></td><td>More control-focused. Thinner beam, smaller sweet spot. Great feel and feedback.</td>
+</tr>
+
+<tr data-series="EZONE" data-level="Advanced" data-style="Control" data-head="98">
+  <td><button class="star-btn" data-racquet="ezone-98plus" onclick="toggleFav(this)">⭐</button></td><td><button class="cmp-btn" data-racquet="ezone-98plus" onclick="toggleCompare(this)" title="Add to compare">+CMP</button></td>
+  <td><span class="series-badge badge-ezone">EZONE</span></td>
+  <td><a href="https://us.yonex.com/products/ezone-98-plus" target="_blank" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px dotted currentColor">EZONE 98+</a></td>
+  <td class="num">2025</td>
+  <td class="num">98</td>
+  <td class="num">27.5</td>
+  <td class="num">305</td>
+  <td class="num">-5 HL</td>
+  <td class="num">64</td>
+  <td class="num">325</td>
+  <td class="num">24</td><td>16×19</td>
+  <td><span class="level-pip level-advanced">Adv</span></td>
+  <td><span class="style-badge">Control</span></td>
+  <td class="price">$270</td>
+  <td class="price"><a href="https://www.tennis-warehouse.com/Yonex_EZONE_98_Plus_Racquet/descpageTENNIS-YEZ98P.html" target="_blank">TW →</a></td>
+  <td class="td-endorser"><span style="color:var(--muted);font-size:.72rem">—</span></td><td>Extended handle EZONE 98. More leverage on serves and groundstrokes.</td>
+</tr>
+
+<tr data-series="EZONE" data-level="Advanced" data-style="Control" data-head="98">
+  <td><button class="star-btn" data-racquet="ezone-98-tour" onclick="toggleFav(this)">⭐</button></td><td><button class="cmp-btn" data-racquet="ezone-98-tour" onclick="toggleCompare(this)" title="Add to compare">+CMP</button></td>
+  <td><span class="series-badge badge-ezone">EZONE</span></td>
+  <td><a href="https://us.yonex.com/products/ezone-98-tour" target="_blank" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px dotted currentColor">EZONE 98 Tour</a></td>
+  <td class="num">2025</td>
+  <td class="num">98</td>
+  <td class="num">27.0</td>
+  <td class="num">315</td>
+  <td class="num">-4 HL</td>
+  <td class="num">64</td>
+  <td class="num">328</td>
+  <td class="num">24</td><td>16×19</td>
+  <td><span class="level-pip level-advanced">Adv</span></td>
+  <td><span class="style-badge">Control</span></td>
+  <td class="price">$270</td>
+  <td class="price"><a href="https://www.tennis-warehouse.com/Yonex_EZONE_98_Tour_Racquet/descpageTENNIS-YEZ98T.html" target="_blank">TW →</a></td>
+  <td class="td-endorser"><span class="endorser">Jessica Pegula</span><span class="endorser">M. Vondrousova</span></td><td>Heaviest EZONE (315g). Maximum stability and precision for competitive players.</td>
+</tr>
+
+<tr data-series="EZONE" data-level="Intermediate Advanced" data-style="Control" data-head="98">
+  <td><button class="star-btn" data-racquet="ezone-98l" onclick="toggleFav(this)">⭐</button></td><td><button class="cmp-btn" data-racquet="ezone-98l" onclick="toggleCompare(this)" title="Add to compare">+CMP</button></td>
+  <td><span class="series-badge badge-ezone">EZONE</span></td>
+  <td><a href="https://us.yonex.com/products/ezone-98l" target="_blank" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px dotted currentColor">EZONE 98L</a></td>
+  <td class="num">2025</td>
+  <td class="num">98</td>
+  <td class="num">27.0</td>
+  <td class="num">285</td>
+  <td class="num">-1 HL</td>
+  <td class="num">65</td>
+  <td class="num">305</td>
+  <td class="num">24</td><td>16×19</td>
+  <td><span class="level-pip level-intermediate">Int</span> <span class="level-pip level-advanced">Adv</span></td>
+  <td><span class="style-badge">Control</span></td>
+  <td class="price">$270</td>
+  <td class="price"><a href="https://www.tennis-warehouse.com/Yonex_EZONE_98L_Racquet/descpageTENNIS-YEZ98L.html" target="_blank">TW →</a></td>
+  <td class="td-endorser"><span style="color:var(--muted);font-size:.72rem">—</span></td><td>Lighter EZONE 98 (285g). More maneuverable, good for women and older juniors.</td>
+</tr>
+
+<!-- ══════════════════════════════════════════════════ VCORE ══ -->
+<tr data-series="VCORE" data-level="Intermediate Advanced" data-style="Spin" data-head="98">
+  <td><button class="star-btn" data-racquet="vcore-98" onclick="toggleFav(this)">⭐</button></td><td><button class="cmp-btn" data-racquet="vcore-98" onclick="toggleCompare(this)" title="Add to compare">+CMP</button></td>
+  <td><span class="series-badge badge-vcore">VCORE</span></td>
+  <td><a href="https://us.yonex.com/products/vcore-98" target="_blank" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px dotted currentColor">VCORE 98</a></td>
+  <td class="num">2026</td>
+  <td class="num">98</td>
+  <td class="num">27.0</td>
+  <td class="num">305</td>
+  <td class="num">-8 HL</td>
+  <td class="num">68</td>
+  <td class="num">320</td>
+  <td class="num">23</td><td>16×19</td>
+  <td><span class="level-pip level-intermediate">Int</span> <span class="level-pip level-advanced">Adv</span></td>
+  <td><span class="style-badge">Spin</span></td>
+  <td class="price">$270</td>
+  <td class="price"><a href="https://www.tennis-warehouse.com/Yonex_VCORE_98_Racquet/descpageTENNIS-YVC98.html" target="_blank">TW →</a></td>
+  <td class="td-endorser"><span class="endorser">Tommy Paul</span><span class="endorser">Tomas Machac</span></td><td>Thicker beam for 2026. Devastating spin machine with crisp, cracking ball feedback.</td>
+</tr>
+
+<tr data-series="VCORE" data-level="Beginner Intermediate" data-style="Spin" data-head="100">
+  <td><button class="star-btn" data-racquet="vcore-100" onclick="toggleFav(this)">⭐</button></td><td><button class="cmp-btn" data-racquet="vcore-100" onclick="toggleCompare(this)" title="Add to compare">+CMP</button></td>
+  <td><span class="series-badge badge-vcore">VCORE</span></td>
+  <td><a href="https://us.yonex.com/products/vcore-100" target="_blank" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px dotted currentColor">VCORE 100</a></td>
+  <td class="num">2026</td>
+  <td class="num">100</td>
+  <td class="num">27.0</td>
+  <td class="num">300</td>
+  <td class="num">-6 HL</td>
+  <td class="num">69</td>
+  <td class="num">313</td>
+  <td class="num">24</td><td>16×19</td>
+  <td><span class="level-pip level-beginner">Beg</span> <span class="level-pip level-intermediate">Int</span></td>
+  <td><span class="style-badge">Spin</span></td>
+  <td class="price">$270</td>
+  <td class="price"><a href="https://www.tennis-warehouse.com/Yonex_VCORE_100_Racquet/descpageTENNIS-YVC100.html" target="_blank">TW →</a></td>
+  <td class="td-endorser"><span class="endorser">Elena Rybakina</span><span class="endorser">Jasmine Paolini</span></td><td>Plush feel with spin-friendly targeting. Endorsed by Elena Rybakina.</td>
+</tr>
+
+<tr data-series="VCORE" data-level="Beginner Intermediate" data-style="Spin" data-head="100">
+  <td><button class="star-btn" data-racquet="vcore-100l" onclick="toggleFav(this)">⭐</button></td><td><button class="cmp-btn" data-racquet="vcore-100l" onclick="toggleCompare(this)" title="Add to compare">+CMP</button></td>
+  <td><span class="series-badge badge-vcore">VCORE</span></td>
+  <td><a href="https://us.yonex.com/products/vcore-100l" target="_blank" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px dotted currentColor">VCORE 100L</a></td>
+  <td class="num">2026</td>
+  <td class="num">100</td>
+  <td class="num">27.0</td>
+  <td class="num">285</td>
+  <td class="num">-3 HL</td>
+  <td class="num">68</td>
+  <td class="num">300</td>
+  <td class="num">24</td><td>16×19</td>
+  <td><span class="level-pip level-beginner">Beg</span> <span class="level-pip level-intermediate">Int</span></td>
+  <td><span class="style-badge">Spin</span></td>
+  <td class="price">$270</td>
+  <td class="price"><a href="https://www.tennis-warehouse.com/Yonex_VCORE_100L_Racquet/descpageTENNIS-YVC100L.html" target="_blank">TW →</a></td>
+  <td class="td-endorser"><span style="color:var(--muted);font-size:.72rem">—</span></td><td>Lighter VCORE 100 (285g). Explosive speed with impressive spin and comfort.</td>
+</tr>
+
+<tr data-series="VCORE" data-level="Advanced" data-style="Spin Control" data-head="95">
+  <td><button class="star-btn" data-racquet="vcore-95" onclick="toggleFav(this)">⭐</button></td><td><button class="cmp-btn" data-racquet="vcore-95" onclick="toggleCompare(this)" title="Add to compare">+CMP</button></td>
+  <td><span class="series-badge badge-vcore">VCORE</span></td>
+  <td><a href="https://us.yonex.com/products/vcore-95" target="_blank" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px dotted currentColor">VCORE 95</a></td>
+  <td class="num">2023</td>
+  <td class="num">95</td>
+  <td class="num">27.0</td>
+  <td class="num">315</td>
+  <td class="num">-8 HL</td>
+  <td class="num">67</td>
+  <td class="num">325</td>
+  <td class="num">22</td><td>16×20</td>
+  <td><span class="level-pip level-advanced">Adv</span></td>
+  <td><span class="style-badge">Control</span></td>
+  <td class="price">$250</td>
+  <td class="price"><a href="https://www.tennis-warehouse.com/Yonex_VCORE_95_Racquet/descpageTENNIS-YVC95.html" target="_blank">TW →</a></td>
+  <td class="td-endorser"><span class="endorser">Denis Shapovalov</span></td><td>User-friendly midsize. Dense 16×20 pattern. Surgical accuracy for advanced baseliners.</td>
+</tr>
+
+<tr data-series="VCORE" data-level="Beginner Intermediate" data-style="Spin" data-head="98">
+  <td><button class="star-btn" data-racquet="vcore-ace" onclick="toggleFav(this)">⭐</button></td><td><button class="cmp-btn" data-racquet="vcore-ace" onclick="toggleCompare(this)" title="Add to compare">+CMP</button></td>
+  <td><span class="series-badge badge-vcore">VCORE</span></td>
+  <td><a href="https://us.yonex.com/products/vcore-ace" target="_blank" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px dotted currentColor">VCORE Ace</a></td>
+  <td class="num">2023</td>
+  <td class="num">98</td>
+  <td class="num">27.0</td>
+  <td class="num">280</td>
+  <td class="num">-4 HL</td>
+  <td class="num">66</td>
+  <td class="num">295</td>
+  <td class="num">23</td><td>16×20</td>
+  <td><span class="level-pip level-beginner">Beg</span> <span class="level-pip level-intermediate">Int</span></td>
+  <td><span class="style-badge">Spin</span></td>
+  <td class="price">$200</td>
+  <td class="price"><a href="https://www.tennis-warehouse.com/Yonex_VCORE_Ace_Racquet/descpageTENNIS-YVCACE.html" target="_blank">TW →</a></td>
+  <td class="td-endorser"><span style="color:var(--muted);font-size:.72rem">—</span></td><td>Entry-level VCORE. User-friendly speed and phenomenal control. Easy to learn with.</td>
+</tr>
+
+<tr data-series="VCORE" data-level="Advanced" data-style="Spin" data-head="98">
+  <td><button class="star-btn" data-racquet="vcore-98-tour" onclick="toggleFav(this)">⭐</button></td><td><button class="cmp-btn" data-racquet="vcore-98-tour" onclick="toggleCompare(this)" title="Add to compare">+CMP</button></td>
+  <td><span class="series-badge badge-vcore">VCORE</span></td>
+  <td><a href="https://us.yonex.com/products/vcore-98-tour" target="_blank" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px dotted currentColor">VCORE 98 Tour</a></td>
+  <td class="num">2026</td>
+  <td class="num">98</td>
+  <td class="num">27.0</td>
+  <td class="num">315</td>
+  <td class="num">-4 HL</td>
+  <td class="num">68</td>
+  <td class="num">333</td>
+  <td class="num">23</td><td>16×19</td>
+  <td><span class="level-pip level-advanced">Adv</span></td>
+  <td><span class="style-badge">Spin</span></td>
+  <td class="price">$300</td>
+  <td class="price"><a href="https://www.tennis-warehouse.com/Yonex_VCORE_98_Tour_8th_Gen/descpageRCYONEX-VC9T8G.html" target="_blank">TW →</a></td>
+  <td class="td-endorser"><span style="color:var(--muted);font-size:.72rem">—</span></td><td>Heaviest VCORE (315g). Maximum spin, stability and plow-through. For strong advanced baseliners who swing big.</td>
+</tr>
+
+<tr data-series="VCORE" data-level="Intermediate Advanced" data-style="Spin Control" data-head="100">
+  <td><button class="star-btn" data-racquet="vcore-100d" onclick="toggleFav(this)">⭐</button></td><td><button class="cmp-btn" data-racquet="vcore-100d" onclick="toggleCompare(this)" title="Add to compare">+CMP</button></td>
+  <td><span class="series-badge badge-vcore">VCORE</span></td>
+  <td><a href="https://us.yonex.com/products/vcore-100d" target="_blank" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px dotted currentColor">VCORE 100D</a></td>
+  <td class="num">2026</td>
+  <td class="num">100</td>
+  <td class="num">27.0</td>
+  <td class="num">305</td>
+  <td class="num">-5 HL</td>
+  <td class="num">69</td>
+  <td class="num">323</td>
+  <td class="num">26</td><td>16×20</td>
+  <td><span class="level-pip level-intermediate">Int</span> <span class="level-pip level-advanced">Adv</span></td>
+  <td><span class="style-badge">Control</span></td>
+  <td class="price">$300</td>
+  <td class="price"><a href="https://www.tennis-warehouse.com/Yonex_VCORE_100D_8th_Gen/descpageRCYONEX-VC10D8G.html" target="_blank">TW →</a></td>
+  <td class="td-endorser"><span style="color:var(--muted);font-size:.72rem">—</span></td><td>New 2026 model. Dense 16×20 for lower launch angle and more control. VCORE spin feel with Percept-like precision.</td>
+</tr>
+
+<!-- ══════════════════════════════════════════════════ PERCEPT ══ -->
+<tr data-series="PERCEPT" data-level="Advanced" data-style="Control" data-head="97">
+  <td><button class="star-btn" data-racquet="percept-97" onclick="toggleFav(this)">⭐</button></td><td><button class="cmp-btn" data-racquet="percept-97" onclick="toggleCompare(this)" title="Add to compare">+CMP</button></td>
+  <td><span class="series-badge badge-percept">PERCEPT</span></td>
+  <td><a href="https://us.yonex.com/products/percept-97" target="_blank" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px dotted currentColor">PERCEPT 97</a></td>
+  <td class="num">2023</td>
+  <td class="num">97</td>
+  <td class="num">27.0</td>
+  <td class="num">310</td>
+  <td class="num">-7 HL</td>
+  <td class="num">66</td>
+  <td class="num">315</td>
+  <td class="num">21</td><td>16×19</td>
+  <td><span class="level-pip level-advanced">Adv</span></td>
+  <td><span class="style-badge">Control</span></td>
+  <td class="price">$250</td>
+  <td class="price"><a href="https://www.tennis-warehouse.com/Yonex_PERCEPT_97_Racquet/descpageTENNIS-YPC97.html" target="_blank">TW →</a></td>
+  <td class="td-endorser"><span class="endorser">Frances Tiafoe</span></td><td>Thin-beam control frame. Nuanced feel and organic, loud ball response. For advanced players.</td>
+</tr>
+
+<tr data-series="PERCEPT" data-level="Advanced" data-style="Control" data-head="97">
+  <td><button class="star-btn" data-racquet="percept-97h" onclick="toggleFav(this)">⭐</button></td><td><button class="cmp-btn" data-racquet="percept-97h" onclick="toggleCompare(this)" title="Add to compare">+CMP</button></td>
+  <td><span class="series-badge badge-percept">PERCEPT</span></td>
+  <td><a href="https://us.yonex.com/products/percept-97h" target="_blank" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px dotted currentColor">PERCEPT 97H</a></td>
+  <td class="num">2023</td>
+  <td class="num">97</td>
+  <td class="num">27.0</td>
+  <td class="num">320</td>
+  <td class="num">-8 HL</td>
+  <td class="num">65</td>
+  <td class="num">333</td>
+  <td class="num">21</td><td>16×19</td>
+  <td><span class="level-pip level-advanced">Adv</span></td>
+  <td><span class="style-badge">Control</span></td>
+  <td class="price">$250</td>
+  <td class="price"><a href="https://www.tennis-warehouse.com/Yonex_PERCEPT_97H_Racquet/descpageTENNIS-YPC97H.html" target="_blank">TW →</a></td>
+  <td class="td-endorser"><span class="endorser">Hubert Hurkacz</span></td><td>Heaviest Percept (320g). Maximum stability and control. Best for strong advanced players.</td>
+</tr>
+
+<tr data-series="PERCEPT" data-level="Advanced" data-style="Control" data-head="97">
+  <td><button class="star-btn" data-racquet="percept-97l" onclick="toggleFav(this)">⭐</button></td><td><button class="cmp-btn" data-racquet="percept-97l" onclick="toggleCompare(this)" title="Add to compare">+CMP</button></td>
+  <td><span class="series-badge badge-percept">PERCEPT</span></td>
+  <td><a href="https://us.yonex.com/products/percept-97l" target="_blank" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px dotted currentColor">PERCEPT 97L</a></td>
+  <td class="num">2023</td>
+  <td class="num">97</td>
+  <td class="num">27.0</td>
+  <td class="num">290</td>
+  <td class="num">-5 HL</td>
+  <td class="num">66</td>
+  <td class="num">302</td>
+  <td class="num">21</td><td>16×19</td>
+  <td><span class="level-pip level-advanced">Adv</span></td>
+  <td><span class="style-badge">Control</span></td>
+  <td class="price">$250</td>
+  <td class="price"><a href="https://www.tennis-warehouse.com/Yonex_PERCEPT_97L_Racquet/descpageTENNIS-YPC97L.html" target="_blank">TW →</a></td>
+  <td class="td-endorser"><span style="color:var(--muted);font-size:.72rem">—</span></td><td>Lightest Percept 97 (290g). More maneuverable while retaining excellent control.</td>
+</tr>
+
+<tr data-series="PERCEPT" data-level="Intermediate Advanced" data-style="Control All-court" data-head="100">
+  <td><button class="star-btn" data-racquet="percept-100" onclick="toggleFav(this)">⭐</button></td><td><button class="cmp-btn" data-racquet="percept-100" onclick="toggleCompare(this)" title="Add to compare">+CMP</button></td>
+  <td><span class="series-badge badge-percept">PERCEPT</span></td>
+  <td><a href="https://us.yonex.com/products/percept-100" target="_blank" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px dotted currentColor">PERCEPT 100</a></td>
+  <td class="num">2023</td>
+  <td class="num">100</td>
+  <td class="num">27.0</td>
+  <td class="num">300</td>
+  <td class="num">-6 HL</td>
+  <td class="num">63</td>
+  <td class="num">310</td>
+  <td class="num">21</td><td>16×19</td>
+  <td><span class="level-pip level-intermediate">Int</span> <span class="level-pip level-advanced">Adv</span></td>
+  <td><span class="style-badge">Control</span></td>
+  <td class="price">$250</td>
+  <td class="price"><a href="https://www.tennis-warehouse.com/Yonex_PERCEPT_100_Racquet/descpageTENNIS-YPC100.html" target="_blank">TW →</a></td>
+  <td class="td-endorser"><span class="endorser">Stan Wawrinka</span></td><td>Most forgiving Percept. Thinner beam than EZONE 100 for more feel and control.</td>
+</tr>
+
+<tr data-series="PERCEPT" data-level="Intermediate Advanced" data-style="Control" data-head="100">
+  <td><button class="star-btn" data-racquet="percept-100d" onclick="toggleFav(this)">⭐</button></td><td><button class="cmp-btn" data-racquet="percept-100d" onclick="toggleCompare(this)" title="Add to compare">+CMP</button></td>
+  <td><span class="series-badge badge-percept">PERCEPT</span></td>
+  <td><a href="https://us.yonex.com/products/percept-100d" target="_blank" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px dotted currentColor">PERCEPT 100D</a></td>
+  <td class="num">2023</td>
+  <td class="num">100</td>
+  <td class="num">27.0</td>
+  <td class="num">315</td>
+  <td class="num">-9 HL</td>
+  <td class="num">63</td>
+  <td class="num">320</td>
+  <td class="num">21</td><td>18×19</td>
+  <td><span class="level-pip level-intermediate">Int</span> <span class="level-pip level-advanced">Adv</span></td>
+  <td><span class="style-badge">Control</span></td>
+  <td class="price">$250</td>
+  <td class="price"><a href="https://www.tennis-warehouse.com/Yonex_PERCEPT_100D_Racquet/descpageTENNIS-YPC100D.html" target="_blank">TW →</a></td>
+  <td class="td-endorser"><span style="color:var(--muted);font-size:.72rem">—</span></td><td>Dense 18×19 pattern for flat hitters. Yonex's most precise 100 in² option.</td>
+</tr>
+
+<tr data-series="PERCEPT" data-level="Intermediate Advanced" data-style="Control" data-head="100">
+  <td><button class="star-btn" data-racquet="percept-100l" onclick="toggleFav(this)">⭐</button></td><td><button class="cmp-btn" data-racquet="percept-100l" onclick="toggleCompare(this)" title="Add to compare">+CMP</button></td>
+  <td><span class="series-badge badge-percept">PERCEPT</span></td>
+  <td><a href="https://us.yonex.com/products/percept-100l" target="_blank" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px dotted currentColor">PERCEPT 100L</a></td>
+  <td class="num">2023</td>
+  <td class="num">100</td>
+  <td class="num">27.0</td>
+  <td class="num">285</td>
+  <td class="num">-3 HL</td>
+  <td class="num">63</td>
+  <td class="num">298</td>
+  <td class="num">21</td><td>16×19</td>
+  <td><span class="level-pip level-intermediate">Int</span> <span class="level-pip level-advanced">Adv</span></td>
+  <td><span class="style-badge">Control</span></td>
+  <td class="price">$250</td>
+  <td class="price"><a href="https://www.tennis-warehouse.com/Yonex_PERCEPT_100L_Racquet/descpageTENNIS-YPC100L.html" target="_blank">TW →</a></td>
+  <td class="td-endorser"><span style="color:var(--muted);font-size:.72rem">—</span></td><td>Lighter Percept 100 (285g). Combines control feel with easier swingability.</td>
+</tr>
+
+<tr data-series="PERCEPT" data-level="Advanced" data-style="Control" data-head="97">
+  <td><button class="star-btn" data-racquet="percept-97d" onclick="toggleFav(this)">⭐</button></td><td><button class="cmp-btn" data-racquet="percept-97d" onclick="toggleCompare(this)" title="Add to compare">+CMP</button></td>
+  <td><span class="series-badge badge-percept">PERCEPT</span></td>
+  <td><a href="https://us.yonex.com/products/percept-97d" target="_blank" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px dotted currentColor">PERCEPT 97D</a></td>
+  <td class="num">2023</td>
+  <td class="num">97</td>
+  <td class="num">27.0</td>
+  <td class="num">320</td>
+  <td class="num">-7 HL</td>
+  <td class="num">62</td>
+  <td class="num">328</td>
+  <td class="num">21</td><td>18×20</td>
+  <td><span class="level-pip level-advanced">Adv</span></td>
+  <td><span class="style-badge">Control</span></td>
+  <td class="price">$250</td>
+  <td class="price"><a href="https://www.tennis-warehouse.com/Yonex_Percept_97D/descpageTENNIS-YPC97D.html" target="_blank">TW →</a></td>
+  <td class="td-endorser"><span style="color:var(--muted);font-size:.72rem">—</span></td><td>Dense 18×20 tour pattern. Ultra-precise, surgical control. The most demanding Percept — Wawrinka-spec lineage.</td>
+</tr>
+
+<!-- ══════════════════════════════════════════════════ ASTREL ══ -->
+<tr data-series="ASTREL" data-level="Beginner" data-style="Power" data-head="115">
+  <td><button class="star-btn" data-racquet="astrel-115" onclick="toggleFav(this)">⭐</button></td><td><button class="cmp-btn" data-racquet="astrel-115" onclick="toggleCompare(this)" title="Add to compare">+CMP</button></td>
+  <td><span class="series-badge badge-astrel">ASTREL</span></td>
+  <td><a href="https://us.yonex.com/products/astrel-115" target="_blank" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px dotted currentColor">ASTREL 115</a></td>
+  <td class="num">2023</td>
+  <td class="num">115</td>
+  <td class="num">27.0</td>
+  <td class="num">270</td>
+  <td class="num">+4 HH</td>
+  <td class="num">60</td>
+  <td class="num">270</td>
+  <td class="num">28</td><td>16×18</td>
+  <td><span class="level-pip level-beginner">Beg</span></td>
+  <td><span class="style-badge">Power</span></td>
+  <td class="price">$300</td>
+  <td class="price"><a href="https://www.tennis-warehouse.com/Yonex_ASTREL_115_Racquet/descpageTENNIS-YAS115.html" target="_blank">TW →</a></td>
+  <td class="td-endorser"><span style="color:var(--muted);font-size:.72rem">—</span></td><td>Game-improvement frame for seniors. Maximum power, arm-friendly, very forgiving.</td>
+</tr>
+
+<tr data-series="ASTREL" data-level="Beginner" data-style="Power" data-head="120">
+  <td><button class="star-btn" data-racquet="astrel-120" onclick="toggleFav(this)">⭐</button></td><td><button class="cmp-btn" data-racquet="astrel-120" onclick="toggleCompare(this)" title="Add to compare">+CMP</button></td>
+  <td><span class="series-badge badge-astrel">ASTREL</span></td>
+  <td><a href="https://us.yonex.com/products/astrel-120" target="_blank" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px dotted currentColor">ASTREL 120</a></td>
+  <td class="num">2023</td>
+  <td class="num">120</td>
+  <td class="num">27.5</td>
+  <td class="num">260</td>
+  <td class="num">+6 HH</td>
+  <td class="num">58</td>
+  <td class="num">265</td>
+  <td class="num">28</td><td>16×18</td>
+  <td><span class="level-pip level-beginner">Beg</span></td>
+  <td><span class="style-badge">Power</span></td>
+  <td class="price">$340</td>
+  <td class="price"><a href="https://www.tennis-warehouse.com/Yonex_ASTREL_120_Racquet/descpageTENNIS-YAS120.html" target="_blank">TW →</a></td>
+  <td class="td-endorser"><span style="color:var(--muted);font-size:.72rem">—</span></td><td>Largest head in Yonex lineup (120 in²). For seniors and players with limited mobility.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+
+<!-- BABOLAT PANEL -->
+<div id="bab-panel">
+<div class="table-wrap">
+<table id="babolatTable">
+<thead>
+<tr>
+  <th></th>
+  <th style="width:36px"></th>
+  <th onclick="sortBabTable(1)">Series</th>
+  <th onclick="sortBabTable(2)">Model</th>
+  <th onclick="sortBabTable(3)" style="text-align:center">Year</th>
+  <th onclick="sortBabTable(4)" style="text-align:center">Head (in²)</th>
+  <th onclick="sortBabTable(5)" style="text-align:center">Length (in)</th>
+  <th onclick="sortBabTable(6)" style="text-align:center">Weight (g)</th>
+  <th onclick="sortBabTable(7)" style="text-align:center"><span class="col-tip">Balance (pts)<span class="tip-icon">?</span><span class="tip-box"><strong>Balance</strong>Where the weight sits. Negative = head-light (HL) = more control &amp; maneuverability. Positive = head-heavy (HH) = more power.<span class="tip-range"><span>−9 HL = player's</span><span>+6 HH = power</span></span></span></span></th>
+  <th onclick="sortBabTable(8)" style="text-align:center"><span class="col-tip">Stiffness (RA)<span class="tip-icon">?</span><span class="tip-box"><strong>Stiffness (RA)</strong>Frame flex on Babolat RDC scale. Lower = more flex = better feel &amp; arm comfort. Higher = stiffer = more power but harder on arm.<span class="tip-range"><span>60 = very flexible</span><span>70+ = very stiff</span></span></span></span></th>
+  <th onclick="sortBabTable(9)" style="text-align:center"><span class="col-tip">Swing Weight<span class="tip-icon">?</span><span class="tip-box"><strong>Swing Weight (kg·cm²)</strong>Resistance to rotation during a swing. Higher = more plow-through &amp; stability but needs a bigger, stronger swing.<span class="tip-range"><span>~270 = very light</span><span>335+ = very heavy</span></span></span></span></th>
+  <th onclick="sortBabTable(10)" style="text-align:center"><span class="col-tip">Beam (mm)<span class="tip-icon">?</span><span class="tip-box"><strong>Beam Width (mm)</strong>Frame thickness at its widest point. Thicker = more power &amp; stiffness. Thinner = more feel &amp; control.<span class="tip-range"><span>≤21mm = control</span><span>26mm+ = power</span></span></span></span></th>
+  <th onclick="sortBabTable(11)" style="text-align:center">String Pattern</th>
+  <th onclick="sortBabTable(12)">Level</th>
+  <th onclick="sortBabTable(13)">Style</th>
+  <th onclick="sortBabTable(14)">MSRP</th>
+  <th>Best Price</th>
+  <th>Pro Endorser</th>
+  <th>Notes</th>
+</tr>
+</thead>
+<tbody id="babolatBody">
+<!-- ══════════════════════════════════════════════════ PURE DRIVE ══ -->
+<tr data-series="Pure Drive" data-level="Intermediate Advanced" data-style="Power" data-head="100">
+  <td><button class="star-btn" data-racquet="pure-drive-100" onclick="toggleFav(this)">⭐</button></td><td><button class="cmp-btn" data-racquet="pure-drive-100" onclick="toggleCompare(this)" title="Add to compare">+CMP</button></td>
+  <td><span class="series-badge badge-pure-drive">Pure Drive</span></td>
+  <td><a href="https://www.babolat.com/us/pure-drive.html" target="_blank" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px dotted currentColor">Pure Drive 100</a></td>
+  <td class="num">2025</td><td class="num">100</td><td class="num">27.0</td><td class="num">300</td>
+  <td class="num">-4 HL</td><td class="num">66</td><td class="num">320</td><td class="num">26</td><td>16×19</td>
+  <td><span class="level-pip level-intermediate">Int</span> <span class="level-pip level-advanced">Adv</span></td>
+  <td><span class="style-badge">Power</span></td>
+  <td class="price">$299</td>
+  <td class="price"><a href="https://www.tennis-warehouse.com/Babolat_Pure_Drive_2025/descpageRCBAB-BPD25R.html" target="_blank">TW →</a></td>
+  <td class="td-endorser"><span class="endorser">G.M. Perricard</span><span class="endorser">S. Kenin</span></td>
+  <td>The iconic power frame. 30+ year legacy. Easy pace from anywhere, thick 26mm beam, NF² comfort tech. Competes with EZONE 100.</td>
+</tr>
+
+<tr data-series="Pure Drive" data-level="Advanced" data-style="Power Control" data-head="98">
+  <td><button class="star-btn" data-racquet="pure-drive-98" onclick="toggleFav(this)">⭐</button></td><td><button class="cmp-btn" data-racquet="pure-drive-98" onclick="toggleCompare(this)" title="Add to compare">+CMP</button></td>
+  <td><span class="series-badge badge-pure-drive">Pure Drive</span></td>
+  <td><a href="https://www.tennis-warehouse.com/Babolat_Pure_Drive_98_2025/descpageRCBAB-PD98R.html" target="_blank" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px dotted currentColor">Pure Drive 98</a></td>
+  <td class="num">2025</td><td class="num">98</td><td class="num">27.0</td><td class="num">305</td>
+  <td class="num">-7 HL</td><td class="num">67</td><td class="num">322</td><td class="num">23</td><td>16×20</td>
+  <td><span class="level-pip level-advanced">Adv</span></td>
+  <td><span class="style-badge">Control</span></td>
+  <td class="price">$299</td>
+  <td class="price"><a href="https://www.tennis-warehouse.com/Babolat_Pure_Drive_98_2025/descpageRCBAB-PD98R.html" target="_blank">TW →</a></td>
+  <td class="td-endorser"><span style="color:var(--muted);font-size:.72rem">—</span></td>
+  <td>Tighter 16×20 and thinner 23mm beam for surgical control. Formerly the VS. Competes with VCORE 98 and PERCEPT 97.</td>
+</tr>
+
+<tr data-series="Pure Drive" data-level="Intermediate Advanced" data-style="Power" data-head="100">
+  <td><button class="star-btn" data-racquet="pure-drive-plus" onclick="toggleFav(this)">⭐</button></td><td><button class="cmp-btn" data-racquet="pure-drive-plus" onclick="toggleCompare(this)" title="Add to compare">+CMP</button></td>
+  <td><span class="series-badge badge-pure-drive">Pure Drive</span></td>
+  <td><a href="https://www.tennis-warehouse.com/Babolat_Pure_Drive_Plus_2025/descpageRCBAB-BPDP.html" target="_blank" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px dotted currentColor">Pure Drive +</a></td>
+  <td class="num">2025</td><td class="num">100</td><td class="num">27.5</td><td class="num">300</td>
+  <td class="num">-3 HL</td><td class="num">66</td><td class="num">325</td><td class="num">26</td><td>16×19</td>
+  <td><span class="level-pip level-intermediate">Int</span> <span class="level-pip level-advanced">Adv</span></td>
+  <td><span class="style-badge">Power</span></td>
+  <td class="price">$299</td>
+  <td class="price"><a href="https://www.tennis-warehouse.com/Babolat_Pure_Drive_Plus_2025/descpageRCBAB-BPDP.html" target="_blank">TW →</a></td>
+  <td class="td-endorser"><span style="color:var(--muted);font-size:.72rem">—</span></td>
+  <td>Extended 27.5" for extra serve power and reach. Surprisingly maneuverable SW ~325 for its length. Great 2HBH reach.</td>
+</tr>
+
+<tr data-series="Pure Drive" data-level="Beginner Intermediate" data-style="Power" data-head="100">
+  <td><button class="star-btn" data-racquet="pure-drive-team" onclick="toggleFav(this)">⭐</button></td><td><button class="cmp-btn" data-racquet="pure-drive-team" onclick="toggleCompare(this)" title="Add to compare">+CMP</button></td>
+  <td><span class="series-badge badge-pure-drive">Pure Drive</span></td>
+  <td><a href="https://www.tennis-warehouse.com/Babolat_Pure_Drive_Team_2025/descpageRCBAB-BRPTR.html" target="_blank" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px dotted currentColor">Pure Drive Team</a></td>
+  <td class="num">2025</td><td class="num">100</td><td class="num">27.0</td><td class="num">285</td>
+  <td class="num">-5 HL</td><td class="num">68</td><td class="num">310</td><td class="num">26</td><td>16×19</td>
+  <td><span class="level-pip level-beginner">Beg</span> <span class="level-pip level-intermediate">Int</span></td>
+  <td><span class="style-badge">Power</span></td>
+  <td class="price">$269</td>
+  <td class="price"><a href="https://www.tennis-warehouse.com/Babolat_Pure_Drive_Team_2025/descpageRCBAB-BRPTR.html" target="_blank">TW →</a></td>
+  <td class="td-endorser"><span style="color:var(--muted);font-size:.72rem">—</span></td>
+  <td>Lighter 285g for easy swingspeed. Pure Drive power in a more maneuverable package. Good for developing players.</td>
+</tr>
+
+<tr data-series="Pure Drive" data-level="Beginner" data-style="Power" data-head="100">
+  <td><button class="star-btn" data-racquet="pure-drive-lite" onclick="toggleFav(this)">⭐</button></td><td><button class="cmp-btn" data-racquet="pure-drive-lite" onclick="toggleCompare(this)" title="Add to compare">+CMP</button></td>
+  <td><span class="series-badge badge-pure-drive">Pure Drive</span></td>
+  <td><a href="https://www.tennis-warehouse.com/Babolat_Pure_Drive_Lite_2025/descpageRCBAB-BPDL.html" target="_blank" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px dotted currentColor">Pure Drive Lite</a></td>
+  <td class="num">2025</td><td class="num">100</td><td class="num">27.0</td><td class="num">270</td>
+  <td class="num">-4 HL</td><td class="num">70</td><td class="num">290</td><td class="num">26</td><td>16×19</td>
+  <td><span class="level-pip level-beginner">Beg</span></td>
+  <td><span class="style-badge">Power</span></td>
+  <td class="price">$249</td>
+  <td class="price"><a href="https://www.tennis-warehouse.com/Babolat_Pure_Drive_Lite_2025/descpageRCBAB-BPDL.html" target="_blank">TW →</a></td>
+  <td class="td-endorser"><span style="color:var(--muted);font-size:.72rem">—</span></td>
+  <td>Ultra-light 270g entry-level Pure Drive. Easy power for beginners. Note higher RA — not ideal for arm-sensitive players.</td>
+</tr>
+
+
+<!-- ══════════════════════════════════════════════════ PURE AERO ══ -->
+<tr data-series="Pure Aero" data-level="Intermediate Advanced" data-style="Spin" data-head="100">
+  <td><button class="star-btn" data-racquet="pure-aero-100" onclick="toggleFav(this)">⭐</button></td><td><button class="cmp-btn" data-racquet="pure-aero-100" onclick="toggleCompare(this)" title="Add to compare">+CMP</button></td>
+  <td><span class="series-badge badge-pure-aero">Pure Aero</span></td>
+  <td><a href="https://www.tennis-warehouse.com/Babolat_Pure_Aero_2026/descpageRCBAB-BPAR26.html" target="_blank" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px dotted currentColor">Pure Aero 100</a></td>
+  <td class="num">2026</td><td class="num">100</td><td class="num">27.0</td><td class="num">300</td>
+  <td class="num">-4 HL</td><td class="num">66</td><td class="num">320</td><td class="num">26</td><td>16×19</td>
+  <td><span class="level-pip level-intermediate">Int</span> <span class="level-pip level-advanced">Adv</span></td>
+  <td><span class="style-badge">Spin</span></td>
+  <td class="price">$299</td>
+  <td class="price"><a href="https://www.tennis-warehouse.com/Babolat_Pure_Aero_2026/descpageRCBAB-BPAR26.html" target="_blank">TW →</a></td>
+  <td class="td-endorser"><span class="endorser">Leylah Fernandez</span></td>
+  <td>9th gen Aero with 6% more aerodynamic throat. Explosive spin and pace from the baseline. Sub-325 SW swings fast.</td>
+</tr>
+
+<tr data-series="Pure Aero" data-level="Advanced" data-style="Spin Control" data-head="98">
+  <td><button class="star-btn" data-racquet="pure-aero-98" onclick="toggleFav(this)">⭐</button></td><td><button class="cmp-btn" data-racquet="pure-aero-98" onclick="toggleCompare(this)" title="Add to compare">+CMP</button></td>
+  <td><span class="series-badge badge-pure-aero">Pure Aero</span></td>
+  <td><a href="https://www.tennis-warehouse.com/Babolat_Pure_Aero_98_2026/descpageRCBAB-BPA98R.html" target="_blank" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px dotted currentColor">Pure Aero 98</a></td>
+  <td class="num">2026</td><td class="num">98</td><td class="num">27.0</td><td class="num">305</td>
+  <td class="num">-5 HL</td><td class="num">69</td><td class="num">321</td><td class="num">23</td><td>16×20</td>
+  <td><span class="level-pip level-advanced">Adv</span></td>
+  <td><span class="style-badge">Spin</span></td>
+  <td class="price">$299</td>
+  <td class="price"><a href="https://www.tennis-warehouse.com/Babolat_Pure_Aero_98_2026/descpageRCBAB-BPA98R.html" target="_blank">TW →</a></td>
+  <td class="td-endorser"><span class="endorser">Carlos Alcaraz</span></td>
+  <td>Thinnest beam (21/23/22mm) and tightest pattern in the Aero line. More directional control with Aero spin. Alcaraz's weapon.</td>
+</tr>
+
+<tr data-series="Pure Aero" data-level="Intermediate Advanced" data-style="Spin" data-head="100">
+  <td><button class="star-btn" data-racquet="pure-aero-plus" onclick="toggleFav(this)">⭐</button></td><td><button class="cmp-btn" data-racquet="pure-aero-plus" onclick="toggleCompare(this)" title="Add to compare">+CMP</button></td>
+  <td><span class="series-badge badge-pure-aero">Pure Aero</span></td>
+  <td><a href="https://www.tennis-warehouse.com/Babolat_Pure_Aero_Plus_2026/descpageRCBAB-BPARP.html" target="_blank" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px dotted currentColor">Pure Aero +</a></td>
+  <td class="num">2026</td><td class="num">100</td><td class="num">27.5</td><td class="num">300</td>
+  <td class="num">-4 HL</td><td class="num">67</td><td class="num">330</td><td class="num">26</td><td>16×19</td>
+  <td><span class="level-pip level-intermediate">Int</span> <span class="level-pip level-advanced">Adv</span></td>
+  <td><span class="style-badge">Spin</span></td>
+  <td class="price">$299</td>
+  <td class="price"><a href="https://www.tennis-warehouse.com/Babolat_Pure_Aero_Plus_2026/descpageRCBAB-BPARP.html" target="_blank">TW →</a></td>
+  <td class="td-endorser"><span style="color:var(--muted);font-size:.72rem">—</span></td>
+  <td>Extended 27.5" adds serve leverage and reach. Higher SW ~330 gives extra plow-through on heavy spin groundstrokes.</td>
+</tr>
+
+<tr data-series="Pure Aero" data-level="Beginner Intermediate" data-style="Spin" data-head="100">
+  <td><button class="star-btn" data-racquet="pure-aero-team" onclick="toggleFav(this)">⭐</button></td><td><button class="cmp-btn" data-racquet="pure-aero-team" onclick="toggleCompare(this)" title="Add to compare">+CMP</button></td>
+  <td><span class="series-badge badge-pure-aero">Pure Aero</span></td>
+  <td><a href="https://www.tennis-warehouse.com/Babolat_Pure_Aero_Team_2026/descpageRCBAB-BARTM.html" target="_blank" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px dotted currentColor">Pure Aero Team</a></td>
+  <td class="num">2026</td><td class="num">100</td><td class="num">27.0</td><td class="num">285</td>
+  <td class="num">-7 HL</td><td class="num">69</td><td class="num">300</td><td class="num">26</td><td>16×19</td>
+  <td><span class="level-pip level-beginner">Beg</span> <span class="level-pip level-intermediate">Int</span></td>
+  <td><span class="style-badge">Spin</span></td>
+  <td class="price">$269</td>
+  <td class="price"><a href="https://www.tennis-warehouse.com/Babolat_Pure_Aero_Team_2026/descpageRCBAB-BARTM.html" target="_blank">TW →</a></td>
+  <td class="td-endorser"><span style="color:var(--muted);font-size:.72rem">—</span></td>
+  <td>Light 285g intro to the Aero line. Great spin access and maneuverability. Ideal for juniors and developing spin players.</td>
+</tr>
+
+<tr data-series="Pure Aero" data-level="Beginner" data-style="Spin" data-head="100">
+  <td><button class="star-btn" data-racquet="pure-aero-lite" onclick="toggleFav(this)">⭐</button></td><td><button class="cmp-btn" data-racquet="pure-aero-lite" onclick="toggleCompare(this)" title="Add to compare">+CMP</button></td>
+  <td><span class="series-badge badge-pure-aero">Pure Aero</span></td>
+  <td><a href="https://www.tennis-warehouse.com/Babolat_Pure_Aero_Lite_2026/descpageRCBAB-BARL.html" target="_blank" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px dotted currentColor">Pure Aero Lite</a></td>
+  <td class="num">2026</td><td class="num">100</td><td class="num">27.0</td><td class="num">270</td>
+  <td class="num">-7 HL</td><td class="num">69</td><td class="num">285</td><td class="num">26</td><td>16×19</td>
+  <td><span class="level-pip level-beginner">Beg</span></td>
+  <td><span class="style-badge">Spin</span></td>
+  <td class="price">$249</td>
+  <td class="price"><a href="https://www.tennis-warehouse.com/Babolat_Pure_Aero_Lite_2026/descpageRCBAB-BARL.html" target="_blank">TW →</a></td>
+  <td class="td-endorser"><span style="color:var(--muted);font-size:.72rem">—</span></td>
+  <td>Ultra-light 270g Aero for beginners. Very easy to swing and spin-friendly. Most accessible entry into the Aero family.</td>
+</tr>
+
+
+<!-- ══════════════════════════════════════════════════ PURE STRIKE ══ -->
+<tr data-series="Pure Strike" data-level="Intermediate Advanced" data-style="Control" data-head="98">
+  <td><button class="star-btn" data-racquet="pure-strike-98-16x19" onclick="toggleFav(this)">⭐</button></td><td><button class="cmp-btn" data-racquet="pure-strike-98-16x19" onclick="toggleCompare(this)" title="Add to compare">+CMP</button></td>
+  <td><span class="series-badge badge-pure-strike">Pure Strike</span></td>
+  <td><a href="https://www.tennis-warehouse.com/Babolat_Pure_Strike_98_16x19/descpageRCBAB-PS981619.html" target="_blank" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px dotted currentColor">Pure Strike 98 16×19</a></td>
+  <td class="num">2024</td><td class="num">98</td><td class="num">27.0</td><td class="num">305</td>
+  <td class="num">-3 HL</td><td class="num">63</td><td class="num">315</td><td class="num">23</td><td>16×19</td>
+  <td><span class="level-pip level-intermediate">Int</span> <span class="level-pip level-advanced">Adv</span></td>
+  <td><span class="style-badge">Control</span></td>
+  <td class="price">$289</td>
+  <td class="price"><a href="https://www.tennis-warehouse.com/Babolat_Pure_Strike_98_16x19/descpageRCBAB-PS981619.html" target="_blank">TW →</a></td>
+  <td class="td-endorser"><span style="color:var(--muted);font-size:.72rem">—</span></td>
+  <td>Best-selling Pure Strike. Excellent control and spin balance. Hybrid beam for a softer, more connected feel than the Drive or Aero.</td>
+</tr>
+
+<tr data-series="Pure Strike" data-level="Advanced" data-style="Control" data-head="98">
+  <td><button class="star-btn" data-racquet="pure-strike-98-18x20" onclick="toggleFav(this)">⭐</button></td><td><button class="cmp-btn" data-racquet="pure-strike-98-18x20" onclick="toggleCompare(this)" title="Add to compare">+CMP</button></td>
+  <td><span class="series-badge badge-pure-strike">Pure Strike</span></td>
+  <td><a href="https://www.tennis-warehouse.com/Babolat_Pure_Strike_98_18x20/descpageRCBAB-PS981820.html" target="_blank" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px dotted currentColor">Pure Strike 98 18×20</a></td>
+  <td class="num">2024</td><td class="num">98</td><td class="num">27.0</td><td class="num">305</td>
+  <td class="num">-3 HL</td><td class="num">63</td><td class="num">318</td><td class="num">23</td><td>18×20</td>
+  <td><span class="level-pip level-advanced">Adv</span></td>
+  <td><span class="style-badge">Control</span></td>
+  <td class="price">$289</td>
+  <td class="price"><a href="https://www.tennis-warehouse.com/Babolat_Pure_Strike_98_18x20/descpageRCBAB-PS981820.html" target="_blank">TW →</a></td>
+  <td class="td-endorser"><span style="color:var(--muted);font-size:.72rem">—</span></td>
+  <td>Dense 18×20 for maximum precision and flat groundstroke control. Very low launch angle. For technically strong, flat hitters.</td>
+</tr>
+
+<tr data-series="Pure Strike" data-level="Intermediate Advanced" data-style="Control" data-head="100">
+  <td><button class="star-btn" data-racquet="pure-strike-100-16x19" onclick="toggleFav(this)">⭐</button></td><td><button class="cmp-btn" data-racquet="pure-strike-100-16x19" onclick="toggleCompare(this)" title="Add to compare">+CMP</button></td>
+  <td><span class="series-badge badge-pure-strike">Pure Strike</span></td>
+  <td><a href="https://www.tennis-warehouse.com/Babolat_Pure_Strike_100/descpageRCBAB-PS100.html" target="_blank" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px dotted currentColor">Pure Strike 100 16×19</a></td>
+  <td class="num">2024</td><td class="num">100</td><td class="num">27.0</td><td class="num">300</td>
+  <td class="num">-4 HL</td><td class="num">62</td><td class="num">310</td><td class="num">23</td><td>16×19</td>
+  <td><span class="level-pip level-intermediate">Int</span> <span class="level-pip level-advanced">Adv</span></td>
+  <td><span class="style-badge">Control</span></td>
+  <td class="price">$289</td>
+  <td class="price"><a href="https://www.tennis-warehouse.com/Babolat_Pure_Strike_100/descpageRCBAB-PS100.html" target="_blank">TW →</a></td>
+  <td class="td-endorser"><span style="color:var(--muted);font-size:.72rem">—</span></td>
+  <td>More forgiving 100in² head with Pure Strike's control feel. Great for intermediate players moving up from game-improvement frames.</td>
+</tr>
+
+<tr data-series="Pure Strike" data-level="Intermediate Advanced" data-style="Control" data-head="100">
+  <td><button class="star-btn" data-racquet="pure-strike-100-16x20" onclick="toggleFav(this)">⭐</button></td><td><button class="cmp-btn" data-racquet="pure-strike-100-16x20" onclick="toggleCompare(this)" title="Add to compare">+CMP</button></td>
+  <td><span class="series-badge badge-pure-strike">Pure Strike</span></td>
+  <td><a href="https://www.tennis-warehouse.com/Babolat_Pure_Strike_100_16x20/descpageRCBAB-PS1001620.html" target="_blank" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px dotted currentColor">Pure Strike 100 16×20</a></td>
+  <td class="num">2024</td><td class="num">100</td><td class="num">27.0</td><td class="num">300</td>
+  <td class="num">-5 HL</td><td class="num">61</td><td class="num">308</td><td class="num">23</td><td>16×20</td>
+  <td><span class="level-pip level-intermediate">Int</span> <span class="level-pip level-advanced">Adv</span></td>
+  <td><span class="style-badge">Control</span></td>
+  <td class="price">$289</td>
+  <td class="price"><a href="https://www.tennis-warehouse.com/Babolat_Pure_Strike_100_16x20/descpageRCBAB-PS1001620.html" target="_blank">TW →</a></td>
+  <td class="td-endorser"><span class="endorser">Iga Swiatek</span></td>
+  <td>Tighter 16×20, softest RA (61) in the Strike line. Very arm-friendly and maneuverable. Swiatek's frame of choice.</td>
+</tr>
+
+<tr data-series="Pure Strike" data-level="Advanced" data-style="Control" data-head="97">
+  <td><button class="star-btn" data-racquet="pure-strike-97" onclick="toggleFav(this)">⭐</button></td><td><button class="cmp-btn" data-racquet="pure-strike-97" onclick="toggleCompare(this)" title="Add to compare">+CMP</button></td>
+  <td><span class="series-badge badge-pure-strike">Pure Strike</span></td>
+  <td><a href="https://www.tennis-warehouse.com/Babolat_Pure_Strike_97/descpageRCBAB-PS97S.html" target="_blank" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px dotted currentColor">Pure Strike 97</a></td>
+  <td class="num">2024</td><td class="num">97</td><td class="num">27.0</td><td class="num">310</td>
+  <td class="num">-5 HL</td><td class="num">62</td><td class="num">323</td><td class="num">21</td><td>16×20</td>
+  <td><span class="level-pip level-advanced">Adv</span></td>
+  <td><span class="style-badge">Control</span></td>
+  <td class="price">$349</td>
+  <td class="price"><a href="https://www.tennis-warehouse.com/Babolat_Pure_Strike_97/descpageRCBAB-PS97S.html" target="_blank">TW →</a></td>
+  <td class="td-endorser"><span style="color:var(--muted);font-size:.72rem">—</span></td>
+  <td>The tour-spec Pure Strike. Thinnest 21mm beam, surgical 97in² head, plush feel. Formerly the VS. Most demanding in the line.</td>
+</tr>
+
+<tr data-series="Pure Strike" data-level="Beginner Intermediate" data-style="Control" data-head="100">
+  <td><button class="star-btn" data-racquet="pure-strike-team" onclick="toggleFav(this)">⭐</button></td><td><button class="cmp-btn" data-racquet="pure-strike-team" onclick="toggleCompare(this)" title="Add to compare">+CMP</button></td>
+  <td><span class="series-badge badge-pure-strike">Pure Strike</span></td>
+  <td><a href="https://www.tennis-warehouse.com/Babolat_Pure_Strike_Team/descpageRCBAB-PSTM.html" target="_blank" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px dotted currentColor">Pure Strike Team</a></td>
+  <td class="num">2024</td><td class="num">100</td><td class="num">27.0</td><td class="num">285</td>
+  <td class="num">-6 HL</td><td class="num">63</td><td class="num">295</td><td class="num">23</td><td>16×19</td>
+  <td><span class="level-pip level-beginner">Beg</span> <span class="level-pip level-intermediate">Int</span></td>
+  <td><span class="style-badge">Control</span></td>
+  <td class="price">$269</td>
+  <td class="price"><a href="https://www.tennis-warehouse.com/Babolat_Pure_Strike_Team/descpageRCBAB-PSTM.html" target="_blank">TW →</a></td>
+  <td class="td-endorser"><span style="color:var(--muted);font-size:.72rem">—</span></td>
+  <td>Light 285g entry into the Strike family. Best-in-class feel for its weight. Great for intermediate players wanting a control frame.</td>
+</tr>
+
+
+</tbody>
+</table>
+</div>
+</div>
+
+<!-- HEAD PANEL -->
+<div id="head-panel">
+<div class="table-wrap">
+<table id="headTable">
+<thead>
+<tr>
+  <th></th>
+  <th style="width:36px"></th>
+  <th onclick="sortHeadTable(2)">Series</th>
+  <th onclick="sortHeadTable(3)">Model</th>
+  <th onclick="sortHeadTable(4)" style="text-align:center">Year</th>
+  <th onclick="sortHeadTable(5)" style="text-align:center">Head (in²)</th>
+  <th onclick="sortHeadTable(6)" style="text-align:center">Length (in)</th>
+  <th onclick="sortHeadTable(7)" style="text-align:center">Weight (g)</th>
+  <th onclick="sortHeadTable(8)" style="text-align:center"><span class="col-tip">Balance (pts)<span class="tip-icon">?</span><span class="tip-box"><strong>Balance</strong>Negative = head-light = more control. Positive = head-heavy = more power.<span class="tip-range"><span>−10 HL = tour</span><span>even = power</span></span></span></span></th>
+  <th onclick="sortHeadTable(9)" style="text-align:center"><span class="col-tip">Stiffness (RA)<span class="tip-icon">?</span><span class="tip-box"><strong>Stiffness (RA)</strong>Lower = more flex = better feel. Higher = stiffer = more power.<span class="tip-range"><span>58 = very flexible</span><span>70+ = very stiff</span></span></span></span></th>
+  <th onclick="sortHeadTable(10)" style="text-align:center"><span class="col-tip">Swing Weight<span class="tip-icon">?</span><span class="tip-box"><strong>Swing Weight (kg·cm²)</strong>Higher = more plow-through but needs stronger swing.<span class="tip-range"><span>~290 = light</span><span>335+ = heavy</span></span></span></span></th>
+  <th onclick="sortHeadTable(11)" style="text-align:center"><span class="col-tip">Beam (mm)<span class="tip-icon">?</span><span class="tip-box"><strong>Beam Width (mm)</strong>Thicker = more power. Thinner = more feel and control.<span class="tip-range"><span>≤20mm = player's</span><span>26mm = power</span></span></span></span></th>
+  <th onclick="sortHeadTable(12)" style="text-align:center">String Pattern</th>
+  <th onclick="sortHeadTable(13)">Level</th>
+  <th onclick="sortHeadTable(14)">Style</th>
+  <th onclick="sortHeadTable(15)">MSRP</th>
+  <th>Best Price</th>
+  <th>Pro Endorser</th>
+  <th>Notes</th>
+</tr>
+</thead>
+<tbody id="headBody">
+<!-- ══════════════════════════════════════════════════ SPEED ══ -->
+<tr data-series="Speed" data-level="Advanced" data-style="Control All-court" data-head="100">
+  <td><button class="star-btn" data-racquet="speed-pro" onclick="toggleFav(this)">⭐</button></td><td><button class="cmp-btn" data-racquet="speed-pro" onclick="toggleCompare(this)" title="Add to compare">+CMP</button></td>
+  <td><span class="series-badge badge-speed">Speed</span></td>
+  <td><a href="https://www.tennis-warehouse.com/Head_Speed_Pro_2024/descpageRCHEAD-HSPDP.html" target="_blank" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px dotted currentColor">Speed Pro</a></td>
+  <td class="num">2024</td><td class="num">100</td><td class="num">27.0</td><td class="num">310</td>
+  <td class="num">-10 HL</td><td class="num">60</td><td class="num">333</td><td class="num">23</td><td>18×20</td>
+  <td><span class="level-pip level-advanced">Adv</span></td>
+  <td><span class="style-badge">Control</span></td>
+  <td class="price">$269</td>
+  <td class="price"><a href="https://www.tennis-warehouse.com/Head_Speed_Pro_2024/descpageRCHEAD-HSPDP.html" target="_blank">TW →</a></td>
+  <td class="td-endorser"><span class="endorser">Novak Djokovic</span></td>
+  <td>Djokovic's frame. Dense 18×20, buttery RA 60, ultra head-light −10 balance. Laser-like precision for flat, heavy-paced ball-strikers.</td>
+</tr>
+<tr data-series="Speed" data-level="Intermediate Advanced" data-style="All-court" data-head="100">
+  <td><button class="star-btn" data-racquet="speed-mp" onclick="toggleFav(this)">⭐</button></td><td><button class="cmp-btn" data-racquet="speed-mp" onclick="toggleCompare(this)" title="Add to compare">+CMP</button></td>
+  <td><span class="series-badge badge-speed">Speed</span></td>
+  <td><a href="https://www.tennis-warehouse.com/Head_Speed_MP/descpageRCHEAD-HSPDM.html" target="_blank" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px dotted currentColor">Speed MP</a></td>
+  <td class="num">2024</td><td class="num">100</td><td class="num">27.0</td><td class="num">300</td>
+  <td class="num">-4 HL</td><td class="num">60</td><td class="num">330</td><td class="num">26</td><td>16×19</td>
+  <td><span class="level-pip level-intermediate">Int</span> <span class="level-pip level-advanced">Adv</span></td>
+  <td><span class="style-badge">All-court</span></td>
+  <td class="price">$249</td>
+  <td class="price"><a href="https://www.tennis-warehouse.com/Head_Speed_MP/descpageRCHEAD-HSPDM.html" target="_blank">TW →</a></td>
+  <td class="td-endorser"><span class="endorser">Jannik Sinner</span></td>
+  <td>Best-selling racquet in Europe. Soft RA 60 with high SW 330 — extremely stable for its weight. Sinner plays a custom version. Comparable to EZONE 100.</td>
+</tr>
+<tr data-series="Speed" data-level="Beginner Intermediate" data-style="All-court" data-head="100">
+  <td><button class="star-btn" data-racquet="speed-mp-l" onclick="toggleFav(this)">⭐</button></td><td><button class="cmp-btn" data-racquet="speed-mp-l" onclick="toggleCompare(this)" title="Add to compare">+CMP</button></td>
+  <td><span class="series-badge badge-speed">Speed</span></td>
+  <td><a href="https://www.tennis-warehouse.com/Head_Speed_MP_L_2024/descpageRCHEAD-HSPDML.html" target="_blank" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px dotted currentColor">Speed MP L</a></td>
+  <td class="num">2024</td><td class="num">100</td><td class="num">27.0</td><td class="num">285</td>
+  <td class="num">-4 HL</td><td class="num">60</td><td class="num">315</td><td class="num">26</td><td>16×19</td>
+  <td><span class="level-pip level-beginner">Beg</span> <span class="level-pip level-intermediate">Int</span></td>
+  <td><span class="style-badge">All-court</span></td>
+  <td class="price">$229</td>
+  <td class="price"><a href="https://www.tennis-warehouse.com/Head_Speed_MP_L_2024/descpageRCHEAD-HSPDML.html" target="_blank">TW →</a></td>
+  <td class="td-endorser"><span style="color:var(--muted);font-size:.72rem">—</span></td>
+  <td>Light 285g with same RA 60 softness as Speed Pro and MP. Very arm-friendly and maneuverable. Easy entry into the Speed family.</td>
+</tr>
+<tr data-series="Speed" data-level="Beginner" data-style="All-court" data-head="105">
+  <td><button class="star-btn" data-racquet="speed-team" onclick="toggleFav(this)">⭐</button></td><td><button class="cmp-btn" data-racquet="speed-team" onclick="toggleCompare(this)" title="Add to compare">+CMP</button></td>
+  <td><span class="series-badge badge-speed">Speed</span></td>
+  <td><a href="https://www.tennis-warehouse.com/Head_Speed_Team_2024/descpageRCHEAD-HSPDTM.html" target="_blank" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px dotted currentColor">Speed Team</a></td>
+  <td class="num">2024</td><td class="num">105</td><td class="num">27.0</td><td class="num">275</td>
+  <td class="num">-3 HL</td><td class="num">63</td><td class="num">305</td><td class="num">26</td><td>16×19</td>
+  <td><span class="level-pip level-beginner">Beg</span></td>
+  <td><span class="style-badge">All-court</span></td>
+  <td class="price">$199</td>
+  <td class="price"><a href="https://www.tennis-warehouse.com/Head_Speed_Team_2024/descpageRCHEAD-HSPDTM.html" target="_blank">TW →</a></td>
+  <td class="td-endorser"><span style="color:var(--muted);font-size:.72rem">—</span></td>
+  <td>New 2024 mold with larger 105in² head. Most forgiving Speed, great for beginners wanting the Speed brand with maximum comfort.</td>
+</tr>
+<!-- ══════════════════════════════════════════════════ RADICAL ══ -->
+<tr data-series="Radical" data-level="Advanced" data-style="Control" data-head="98">
+  <td><button class="star-btn" data-racquet="radical-pro" onclick="toggleFav(this)">⭐</button></td><td><button class="cmp-btn" data-racquet="radical-pro" onclick="toggleCompare(this)" title="Add to compare">+CMP</button></td>
+  <td><span class="series-badge badge-radical">Radical</span></td>
+  <td><a href="https://www.tennis-warehouse.com/Head_Radical_Pro_2023/descpageRCHEAD-HRPR.html" target="_blank" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px dotted currentColor">Radical Pro</a></td>
+  <td class="num">2023</td><td class="num">98</td><td class="num">27.0</td><td class="num">315</td>
+  <td class="num">-6 HL</td><td class="num">64</td><td class="num">328</td><td class="num">21</td><td>16×19</td>
+  <td><span class="level-pip level-advanced">Adv</span></td>
+  <td><span class="style-badge">Control</span></td>
+  <td class="price">$269</td>
+  <td class="price"><a href="https://www.tennis-warehouse.com/Head_Radical_Pro_2023/descpageRCHEAD-HRPR.html" target="_blank">TW →</a></td>
+  <td class="td-endorser"><span style="color:var(--muted);font-size:.72rem">—</span></td>
+  <td>Heavier 315g, thin 21mm beam for excellent feel and control. More demanding than the MP but rewards clean technique with plow-through and precision.</td>
+</tr>
+<tr data-series="Radical" data-level="Intermediate Advanced" data-style="Control All-court" data-head="98">
+  <td><button class="star-btn" data-racquet="radical-mp" onclick="toggleFav(this)">⭐</button></td><td><button class="cmp-btn" data-racquet="radical-mp" onclick="toggleCompare(this)" title="Add to compare">+CMP</button></td>
+  <td><span class="series-badge badge-radical">Radical</span></td>
+  <td><a href="https://www.tennis-warehouse.com/Head_Radical_MP_2023/descpageRCHEAD-HMPR.html" target="_blank" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px dotted currentColor">Radical MP</a></td>
+  <td class="num">2023</td><td class="num">98</td><td class="num">27.0</td><td class="num">300</td>
+  <td class="num">-4 HL</td><td class="num">65</td><td class="num">323</td><td class="num">23</td><td>16×19</td>
+  <td><span class="level-pip level-intermediate">Int</span> <span class="level-pip level-advanced">Adv</span></td>
+  <td><span class="style-badge">Control</span></td>
+  <td class="price">$249</td>
+  <td class="price"><a href="https://www.tennis-warehouse.com/Head_Radical_MP_2023/descpageRCHEAD-HMPR.html" target="_blank">TW →</a></td>
+  <td class="td-endorser"><span style="color:var(--muted);font-size:.72rem">—</span></td>
+  <td>"The People's Racquet." Versatile 98in² with Head's Dynamic String Pattern (tighter center mains). Great for all-court players wanting control without player-frame demands.</td>
+</tr>
+<tr data-series="Radical" data-level="Beginner Intermediate" data-style="Control All-court" data-head="102">
+  <td><button class="star-btn" data-racquet="radical-mp-l" onclick="toggleFav(this)">⭐</button></td><td><button class="cmp-btn" data-racquet="radical-mp-l" onclick="toggleCompare(this)" title="Add to compare">+CMP</button></td>
+  <td><span class="series-badge badge-radical">Radical</span></td>
+  <td><a href="https://www.tennis-warehouse.com/Head_Radical_MP_L_2023/descpageRCHEAD-HMPRL.html" target="_blank" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px dotted currentColor">Radical MP L</a></td>
+  <td class="num">2023</td><td class="num">102</td><td class="num">27.0</td><td class="num">285</td>
+  <td class="num">-4 HL</td><td class="num">63</td><td class="num">309</td><td class="num">25</td><td>16×19</td>
+  <td><span class="level-pip level-beginner">Beg</span> <span class="level-pip level-intermediate">Int</span></td>
+  <td><span class="style-badge">All-court</span></td>
+  <td class="price">$229</td>
+  <td class="price"><a href="https://www.tennis-warehouse.com/Head_Radical_MP_L_2023/descpageRCHEAD-HMPRL.html" target="_blank">TW →</a></td>
+  <td class="td-endorser"><span style="color:var(--muted);font-size:.72rem">—</span></td>
+  <td>Light 285g with larger 102in² head. More forgiving sweet spot than the MP. Great platform for customization — low SW begs for lead tape.</td>
+</tr>
+<tr data-series="Radical" data-level="Beginner" data-style="All-court" data-head="102">
+  <td><button class="star-btn" data-racquet="radical-team" onclick="toggleFav(this)">⭐</button></td><td><button class="cmp-btn" data-racquet="radical-team" onclick="toggleCompare(this)" title="Add to compare">+CMP</button></td>
+  <td><span class="series-badge badge-radical">Radical</span></td>
+  <td><a href="https://www.tennis-warehouse.com/Head_Radical_Team_2023/descpageRCHEAD-HRTM.html" target="_blank" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px dotted currentColor">Radical Team</a></td>
+  <td class="num">2023</td><td class="num">102</td><td class="num">27.0</td><td class="num">280</td>
+  <td class="num">-3 HL</td><td class="num">65</td><td class="num">295</td><td class="num">25</td><td>16×19</td>
+  <td><span class="level-pip level-beginner">Beg</span></td>
+  <td><span class="style-badge">All-court</span></td>
+  <td class="price">$199</td>
+  <td class="price"><a href="https://www.tennis-warehouse.com/Head_Radical_Team_2023/descpageRCHEAD-HRTM.html" target="_blank">TW →</a></td>
+  <td class="td-endorser"><span style="color:var(--muted);font-size:.72rem">—</span></td>
+  <td>Lightest Radical at 280g. Easy power and maneuverability for beginner club players. Good all-around intro to the Radical character.</td>
+</tr>
+<!-- ══════════════════════════════════════════════════ PRESTIGE ══ -->
+<tr data-series="Prestige" data-level="Advanced" data-style="Control" data-head="98">
+  <td><button class="star-btn" data-racquet="prestige-pro" onclick="toggleFav(this)">⭐</button></td><td><button class="cmp-btn" data-racquet="prestige-pro" onclick="toggleCompare(this)" title="Add to compare">+CMP</button></td>
+  <td><span class="series-badge badge-prestige">Prestige</span></td>
+  <td><a href="https://www.tennis-warehouse.com/Head_Prestige_Pro_2023/descpageRCHEAD-HPRPR.html" target="_blank" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px dotted currentColor">Prestige Pro</a></td>
+  <td class="num">2023</td><td class="num">98</td><td class="num">27.0</td><td class="num">335</td>
+  <td class="num">-7 HL</td><td class="num">58</td><td class="num">328</td><td class="num">20</td><td>18×20</td>
+  <td><span class="level-pip level-advanced">Adv</span></td>
+  <td><span class="style-badge">Control</span></td>
+  <td class="price">$279</td>
+  <td class="price"><a href="https://www.tennis-warehouse.com/Head_Prestige_Pro_2023/descpageRCHEAD-HPRPR.html" target="_blank">TW →</a></td>
+  <td class="td-endorser"><span style="color:var(--muted);font-size:.72rem">—</span></td>
+  <td>Legendary control frame. Thinnest 20mm box beam, softest RA 58 in this guide, dense 18×20. For the purist who demands feel and surgical precision above all.</td>
+</tr>
+<tr data-series="Prestige" data-level="Advanced" data-style="Control Spin" data-head="95">
+  <td><button class="star-btn" data-racquet="prestige-tour" onclick="toggleFav(this)">⭐</button></td><td><button class="cmp-btn" data-racquet="prestige-tour" onclick="toggleCompare(this)" title="Add to compare">+CMP</button></td>
+  <td><span class="series-badge badge-prestige">Prestige</span></td>
+  <td><a href="https://www.tennis-warehouse.com/Head_Prestige_Tour/descpageRCHEAD-THPRTR.html" target="_blank" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px dotted currentColor">Prestige Tour</a></td>
+  <td class="num">2023</td><td class="num">95</td><td class="num">27.0</td><td class="num">315</td>
+  <td class="num">-5 HL</td><td class="num">62</td><td class="num">330</td><td class="num">22</td><td>16×19</td>
+  <td><span class="level-pip level-advanced">Adv</span></td>
+  <td><span class="style-badge">Control</span></td>
+  <td class="price">$279</td>
+  <td class="price"><a href="https://www.tennis-warehouse.com/Head_Prestige_Tour/descpageRCHEAD-THPRTR.html" target="_blank">TW →</a></td>
+  <td class="td-endorser"><span style="color:var(--muted);font-size:.72rem">—</span></td>
+  <td>Most modern Prestige — 95in² with 16×19 and thicker 22mm beam for extra pop vs the Pro. Classic Prestige feel with spin-friendly targeting. Compact yet forgiving.</td>
+</tr>
+<tr data-series="Prestige" data-level="Intermediate Advanced" data-style="Control" data-head="99">
+  <td><button class="star-btn" data-racquet="prestige-mp" onclick="toggleFav(this)">⭐</button></td><td><button class="cmp-btn" data-racquet="prestige-mp" onclick="toggleCompare(this)" title="Add to compare">+CMP</button></td>
+  <td><span class="series-badge badge-prestige">Prestige</span></td>
+  <td><a href="https://www.tennis-warehouse.com/Head_Prestige_MP_2023/descpageRCHEAD-HPRMP.html" target="_blank" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px dotted currentColor">Prestige MP</a></td>
+  <td class="num">2023</td><td class="num">99</td><td class="num">27.0</td><td class="num">310</td>
+  <td class="num">-3 HL</td><td class="num">62</td><td class="num">323</td><td class="num">21</td><td>18×19</td>
+  <td><span class="level-pip level-intermediate">Int</span> <span class="level-pip level-advanced">Adv</span></td>
+  <td><span class="style-badge">Control</span></td>
+  <td class="price">$249</td>
+  <td class="price"><a href="https://www.tennis-warehouse.com/Head_Prestige_MP_2023/descpageRCHEAD-HPRMP.html" target="_blank">TW →</a></td>
+  <td class="td-endorser"><span class="endorser">Jannik Sinner</span></td>
+  <td>Unique 18×19 hybrid pattern on a 99in² head. Classic 21.5mm box beam with RA 62 softness. Pinpoint accuracy and touch with more forgiveness than the Pro.</td>
+</tr>
+<tr data-series="Prestige" data-level="Intermediate Advanced" data-style="Control" data-head="99">
+  <td><button class="star-btn" data-racquet="prestige-mp-l" onclick="toggleFav(this)">⭐</button></td><td><button class="cmp-btn" data-racquet="prestige-mp-l" onclick="toggleCompare(this)" title="Add to compare">+CMP</button></td>
+  <td><span class="series-badge badge-prestige">Prestige</span></td>
+  <td><a href="https://www.tennis-warehouse.com/Head_Prestige_MP_L_2023/descpageRCHEAD-HPRMPL.html" target="_blank" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px dotted currentColor">Prestige MP L</a></td>
+  <td class="num">2023</td><td class="num">99</td><td class="num">27.0</td><td class="num">300</td>
+  <td class="num">-5 HL</td><td class="num">61</td><td class="num">309</td><td class="num">21</td><td>16×19</td>
+  <td><span class="level-pip level-intermediate">Int</span> <span class="level-pip level-advanced">Adv</span></td>
+  <td><span class="style-badge">Control</span></td>
+  <td class="price">$229</td>
+  <td class="price"><a href="https://www.tennis-warehouse.com/Head_Prestige_MP_L_2023/descpageRCHEAD-HPRMPL.html" target="_blank">TW →</a></td>
+  <td class="td-endorser"><span style="color:var(--muted);font-size:.72rem">—</span></td>
+  <td>Lightest Prestige (300g) with open 16×19 and ultra-soft RA 61. A blank canvas for customization — low SW of 309 invites lead tape. Sleeper in the lineup.</td>
+</tr>
+<!-- ══════════════════════════════════════════════════ EXTREME ══ -->
+<tr data-series="Extreme" data-level="Advanced" data-style="Spin Control" data-head="98">
+  <td><button class="star-btn" data-racquet="extreme-tour" onclick="toggleFav(this)">⭐</button></td><td><button class="cmp-btn" data-racquet="extreme-tour" onclick="toggleCompare(this)" title="Add to compare">+CMP</button></td>
+  <td><span class="series-badge badge-extreme">Extreme</span></td>
+  <td><a href="https://www.tennis-warehouse.com/Head_Extreme_Tour_2024/descpageRCHEAD-HETR24.html" target="_blank" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px dotted currentColor">Extreme Tour</a></td>
+  <td class="num">2024</td><td class="num">98</td><td class="num">27.0</td><td class="num">305</td>
+  <td class="num">-9 HL</td><td class="num">63</td><td class="num">318</td><td class="num">23</td><td>16×19</td>
+  <td><span class="level-pip level-advanced">Adv</span></td>
+  <td><span class="style-badge">Spin</span></td>
+  <td class="price">$249</td>
+  <td class="price"><a href="https://www.tennis-warehouse.com/Head_Extreme_Tour_2024/descpageRCHEAD-HETR24.html" target="_blank">TW →</a></td>
+  <td class="td-endorser"><span style="color:var(--muted);font-size:.72rem">—</span></td>
+  <td>Most controlled Extreme. 98in² with very head-light −9 balance and lower SW 318 = exceptional maneuverability. Spin without sacrificing precision. Best for advanced players.</td>
+</tr>
+<tr data-series="Extreme" data-level="Intermediate Advanced" data-style="Spin" data-head="98">
+  <td><button class="star-btn" data-racquet="extreme-pro" onclick="toggleFav(this)">⭐</button></td><td><button class="cmp-btn" data-racquet="extreme-pro" onclick="toggleCompare(this)" title="Add to compare">+CMP</button></td>
+  <td><span class="series-badge badge-extreme">Extreme</span></td>
+  <td><a href="https://www.tennis-warehouse.com/Head_Extreme_Pro_2024/descpageRCHEAD-HEPR24.html" target="_blank" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px dotted currentColor">Extreme Pro</a></td>
+  <td class="num">2024</td><td class="num">98</td><td class="num">27.0</td><td class="num">305</td>
+  <td class="num">-7 HL</td><td class="num">65</td><td class="num">320</td><td class="num">26</td><td>16×19</td>
+  <td><span class="level-pip level-intermediate">Int</span> <span class="level-pip level-advanced">Adv</span></td>
+  <td><span class="style-badge">Spin</span></td>
+  <td class="price">$249</td>
+  <td class="price"><a href="https://www.tennis-warehouse.com/Head_Extreme_Pro_2024/descpageRCHEAD-HEPR24.html" target="_blank">TW →</a></td>
+  <td class="td-endorser"><span class="endorser">M. Berrettini</span></td>
+  <td>Berrettini's line. 98in² head with thick 26mm beam and 16×19 Spin Grommets — explosive topspin with more control than the MP. Fast and maneuverable for its weight.</td>
+</tr>
+<tr data-series="Extreme" data-level="Intermediate Advanced" data-style="Spin Power" data-head="100">
+  <td><button class="star-btn" data-racquet="extreme-mp" onclick="toggleFav(this)">⭐</button></td><td><button class="cmp-btn" data-racquet="extreme-mp" onclick="toggleCompare(this)" title="Add to compare">+CMP</button></td>
+  <td><span class="series-badge badge-extreme">Extreme</span></td>
+  <td><a href="https://www.tennis-warehouse.com/Head_Extreme_MP_2024/descpageRCHEAD-HEMP24.html" target="_blank" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px dotted currentColor">Extreme MP</a></td>
+  <td class="num">2024</td><td class="num">100</td><td class="num">27.0</td><td class="num">300</td>
+  <td class="num">-4 HL</td><td class="num">66</td><td class="num">325</td><td class="num">26</td><td>16×19</td>
+  <td><span class="level-pip level-intermediate">Int</span> <span class="level-pip level-advanced">Adv</span></td>
+  <td><span class="style-badge">Spin</span></td>
+  <td class="price">$249</td>
+  <td class="price"><a href="https://www.tennis-warehouse.com/Head_Extreme_MP_2024/descpageRCHEAD-HEMP24.html" target="_blank">TW →</a></td>
+  <td class="td-endorser"><span style="color:var(--muted);font-size:.72rem">—</span></td>
+  <td>Best-selling Extreme. 100in² with thick 26mm beam and Spin Grommets for maximum RPMs. Comparable to Pure Aero 100 and VCORE 100. Powerful and spin-friendly.</td>
+</tr>
+<tr data-series="Extreme" data-level="Beginner Intermediate" data-style="Spin Power" data-head="100">
+  <td><button class="star-btn" data-racquet="extreme-mp-l" onclick="toggleFav(this)">⭐</button></td><td><button class="cmp-btn" data-racquet="extreme-mp-l" onclick="toggleCompare(this)" title="Add to compare">+CMP</button></td>
+  <td><span class="series-badge badge-extreme">Extreme</span></td>
+  <td><a href="https://www.tennis-warehouse.com/Head_Extreme_MP_L_2024/descpageRCHEAD-HEMPL4.html" target="_blank" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px dotted currentColor">Extreme MP L</a></td>
+  <td class="num">2024</td><td class="num">100</td><td class="num">27.0</td><td class="num">280</td>
+  <td class="num">-5 HL</td><td class="num">65</td><td class="num">308</td><td class="num">26</td><td>16×19</td>
+  <td><span class="level-pip level-beginner">Beg</span> <span class="level-pip level-intermediate">Int</span></td>
+  <td><span class="style-badge">Spin</span></td>
+  <td class="price">$219</td>
+  <td class="price"><a href="https://www.tennis-warehouse.com/Head_Extreme_MP_L_2024/descpageRCHEAD-HEMPL4.html" target="_blank">TW →</a></td>
+  <td class="td-endorser"><span style="color:var(--muted);font-size:.72rem">—</span></td>
+  <td>Light 280g Extreme for beginners and developing players. Full Spin Grommet system in an easy-to-swing package. Great entry point into aggressive spin tennis.</td>
+</tr>
+
+</tbody>
+</table>
+</div>
+</div>
+
+<!-- COMPARE PANEL -->
+<div id="cmp-panel">
+  <p class="cmp-hint">Select 2–4 racquets using the <strong>+CMP</strong> button on any tab, then view the comparison here.</p>
+  <div id="cmp-empty" class="cmp-empty">No racquets selected yet.<br><span style="font-size:.8rem">Go to Yonex or Babolat tab and click <strong>+CMP</strong> on up to 4 racquets.</span></div>
+  <div id="cmp-content" style="display:none">
+    <div class="cmp-section-title">Spec Comparison</div>
+    <div class="cmp-table-wrap">
+      <table class="cmp-table" id="cmp-table"></table>
+    </div>
+    <div class="cmp-section-title">Character Radar</div>
+    <div class="cmp-radar-wrap" id="cmp-radar"></div>
+  </div>
+</div>
+
+<!-- FAVORITES PANEL -->
+<div id="fav-panel">
+  <div class="table-wrap">
+    <div id="fav-empty" class="fav-empty">⭐ Star racquets in the main table to add them here.</div>
+    <table id="favTable" style="display:none">
+      <thead id="fav-thead"></thead>
+      <tbody id="fav-tbody"></tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+// ── FAVORITES ──────────────────────────────────────────────────────────────
+const favorites = new Map(); // slug -> <tr>
+
+function getCodeBox() { return document.getElementById('save-code-box'); }
+
+function updateCodeBox() {
+  const box = getCodeBox();
+  if (!box) return;
+  const keys = [...favorites.keys()];
+  box.value = keys.length > 0 ? JSON.stringify(keys) : '';
+}
+
+function updateFavBadge() {
+  const count = favorites.size;
+  const countEl = document.getElementById('fav-count');
+  countEl.textContent = count;
+  countEl.classList.toggle('has-count', count > 0);
+}
+
+function renderFavTable() {
+  const empty = document.getElementById('fav-empty');
+  const table = document.getElementById('favTable');
+  const tbody = document.getElementById('fav-tbody');
+  const thead = document.getElementById('fav-thead');
+  tbody.innerHTML = '';
+
+  if (favorites.size === 0) {
+    empty.style.display = 'block';
+    table.style.display = 'none';
+    return;
+  }
+  empty.style.display = 'none';
+  table.style.display = 'table';
+
+  if (!thead.hasChildNodes()) {
+    const srcThead = document.querySelector('#racquetTable thead');
+    Array.from(srcThead.rows).forEach(r => thead.appendChild(r.cloneNode(true)));
+  }
+
+  favorites.forEach((origRow, slug) => {
+    const clone = origRow.cloneNode(true);
+    const starBtn = clone.querySelector('.star-btn');
+    if (starBtn) {
+      starBtn.onclick = null;
+      starBtn.onclick = function() { removeFav(slug); };
+    }
+    tbody.appendChild(clone);
+  });
+}
+
+function toggleFav(btn) {
+  const row = btn.closest('tr');
+  const slug = btn.dataset.racquet;
+  if (btn.classList.contains('starred')) {
+    btn.classList.remove('starred');
+    favorites.delete(slug);
+  } else {
+    btn.classList.add('starred');
+    favorites.set(slug, row);
+  }
+  updateFavBadge();
+  updateCodeBox();
+  renderFavTable();
+}
+
+function removeFav(slug) {
+  favorites.delete(slug);
+  const btn = document.querySelector(`.star-btn[data-racquet="${slug}"]`);
+  if (btn) btn.classList.remove('starred');
+  updateFavBadge();
+  updateCodeBox();
+  renderFavTable();
+}
+
+function applyCode(code) {
+  if (!code || !code.trim()) return;
+  try {
+    const keys = JSON.parse(code.trim());
+    favorites.clear();
+    document.querySelectorAll('.star-btn').forEach(btn => {
+      btn.classList.remove('starred');
+      if (keys.includes(btn.dataset.racquet)) {
+        favorites.set(btn.dataset.racquet, btn.closest('tr'));
+        btn.classList.add('starred');
+      }
+    });
+    updateFavBadge();
+    updateCodeBox();
+    renderFavTable();
+    document.getElementById('restore-input').value = '';
+  } catch(e) {
+    alert('Invalid code — please try pasting again.');
+  }
+}
+
+// ── TABS ───────────────────────────────────────────────────────────────────
+function switchTab(tab, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const mainPanel  = document.getElementById('main-panel');
+  const babPanel   = document.getElementById('bab-panel');
+  const headPanel  = document.getElementById('head-panel');
+  const cmpPanel   = document.getElementById('cmp-panel');
+  const favPanel   = document.getElementById('fav-panel');
+  // reset all
+  mainPanel.classList.add('hidden');
+  babPanel.classList.remove('visible');
+  headPanel.classList.remove('visible');
+  cmpPanel.classList.remove('visible');
+  favPanel.classList.remove('active');
+  if (tab === 'main') {
+    mainPanel.classList.remove('hidden');
+  } else if (tab === 'babolat') {
+    babPanel.classList.add('visible');
+    applyBabFilters();
+  } else if (tab === 'head') {
+    headPanel.classList.add('visible');
+    applyHeadFilters();
+  } else if (tab === 'compare') {
+    cmpPanel.classList.add('visible');
+    renderCompare();
+  } else {
+    favPanel.classList.add('active');
+    renderFavTable();
+  }
+}
+
+// ── ACTIVE TAB FILTER ROUTER ───────────────────────────────────────────────
+function applyActiveFilters() {
+  if (document.getElementById('bab-panel').classList.contains('visible')) {
+    applyBabFilters();
+  } else if (document.getElementById('head-panel').classList.contains('visible')) {
+    applyHeadFilters();
+  } else {
+    applyFilters();
+  }
+}
+
+// ── FILTERING ─────────────────────────────────────────────────────────────
+function applyFilters() {
+  const series = document.getElementById('filter-series').value.toLowerCase();
+  const head   = document.getElementById('filter-head').value;
+  const level  = document.getElementById('filter-level').value.toLowerCase();
+  const style  = document.getElementById('filter-style').value.toLowerCase();
+  const search   = document.getElementById('search-box').value.toLowerCase();
+  const endorser = document.getElementById('filter-endorser').value.toLowerCase();
+
+  document.querySelectorAll('#racquetBody tr').forEach(row => {
+    const rowSeries = (row.dataset.series || '').toLowerCase();
+    const rowHead   = (row.dataset.head  || '');
+    const rowLevel  = (row.dataset.level  || '').toLowerCase();
+    const rowStyle  = (row.dataset.style  || '').toLowerCase();
+    const rowText   = row.textContent.toLowerCase();
+
+    const ok = (!series || rowSeries === series)
+            && (!head   || rowHead === head)
+            && (!level  || rowLevel.includes(level))
+            && (!style  || rowStyle.includes(style))
+            && (!search   || rowText.includes(search))
+            && (!endorser || (row.cells[17] && row.cells[17].textContent.toLowerCase().includes(endorser)));
+
+    row.classList.toggle('hidden', !ok);
+  });
+
+}
+
+// ── SORTING ───────────────────────────────────────────────────────────────
+let sortCol = -1, sortDir = 1;
+function sortTable(col) {
+  const tbody = document.getElementById('racquetBody');
+  const rows = [...tbody.querySelectorAll('tr')];
+  sortDir = (sortCol === col) ? -sortDir : 1;
+  sortCol = col;
+
+  rows.sort((a, b) => {
+    const aT = a.cells[col]?.textContent.trim() || '';
+    const bT = b.cells[col]?.textContent.trim() || '';
+    const aN = parseFloat(aT.replace(/[^0-9.\-]/g, ''));
+    const bN = parseFloat(bT.replace(/[^0-9.\-]/g, ''));
+    if (!isNaN(aN) && !isNaN(bN)) return (aN - bN) * sortDir;
+    return aT.localeCompare(bT) * sortDir;
+  });
+
+  rows.forEach(r => tbody.appendChild(r));
+
+  document.querySelectorAll('thead th').forEach((th, i) => {
+    th.classList.remove('sorted-asc', 'sorted-desc');
+    if (i === col) th.classList.add(sortDir === 1 ? 'sorted-asc' : 'sorted-desc');
+  });
+}
+
+let babSortCol = -1, babSortDir = 1;
+function sortBabTable(col) {
+  const tbody = document.getElementById('babolatBody');
+  const rows = [...tbody.querySelectorAll('tr')];
+  babSortDir = (babSortCol === col) ? -babSortDir : 1;
+  babSortCol = col;
+
+  rows.sort((a, b) => {
+    const aT = a.cells[col]?.textContent.trim() || '';
+    const bT = b.cells[col]?.textContent.trim() || '';
+    const aN = parseFloat(aT.replace(/[^0-9.\-]/g, ''));
+    const bN = parseFloat(bT.replace(/[^0-9.\-]/g, ''));
+    if (!isNaN(aN) && !isNaN(bN)) return (aN - bN) * babSortDir;
+    return aT.localeCompare(bT) * babSortDir;
+  });
+
+  rows.forEach(r => tbody.appendChild(r));
+
+  document.querySelectorAll('#babolatTable thead th').forEach((th, i) => {
+    th.classList.remove('sorted-asc', 'sorted-desc');
+    if (i === col) th.classList.add(babSortDir === 1 ? 'sorted-asc' : 'sorted-desc');
+  });
+}
+
+// ── LEGEND TOGGLE ─────────────────────────────────────────────────────────
+function toggleLegend() {
+  const toggle = document.getElementById('legend-toggle');
+  const body   = document.getElementById('legend-body');
+  const open   = body.classList.toggle('open');
+  toggle.classList.toggle('open', open);
+}
+
+// Set sticky header offset dynamically so it always clears the controls bar
+function updateStickyOffset() {
+  const controls = document.querySelector('.controls');
+  if (controls) {
+    document.documentElement.style.setProperty('--controls-height', controls.offsetHeight + 'px');
+  }
+}
+updateStickyOffset();
+window.addEventListener('resize', updateStickyOffset);
+
+// ── BABOLAT FILTER ────────────────────────────────────────────────
+function applyBabFilters() {
+  const series = document.getElementById('filter-series').value.toLowerCase();
+  const head   = document.getElementById('filter-head').value;
+  const level  = document.getElementById('filter-level').value.toLowerCase();
+  const style  = document.getElementById('filter-style').value.toLowerCase();
+  const search   = document.getElementById('search-box').value.toLowerCase();
+  const endorser = document.getElementById('filter-endorser').value.toLowerCase();
+
+  document.querySelectorAll('#babolatBody tr').forEach(row => {
+    const rowSeries = (row.dataset.series || '').toLowerCase();
+    const rowHead   = (row.dataset.head  || '');
+    const rowLevel  = (row.dataset.level  || '').toLowerCase();
+    const rowStyle  = (row.dataset.style  || '').toLowerCase();
+    const rowText   = row.textContent.toLowerCase();
+
+    const seriesOk = !series || rowSeries.includes(series);
+    const ok = seriesOk
+            && (!head   || rowHead === head)
+            && (!level  || rowLevel.includes(level))
+            && (!style  || rowStyle.includes(style))
+            && (!search   || rowText.includes(search))
+            && (!endorser || (row.cells[17] && row.cells[17].textContent.toLowerCase().includes(endorser)));
+
+    row.classList.toggle('hidden', !ok);
+  });
+}
+
+
+// ── COMPARE ────────────────────────────────────────────────────────────────
+const compareSet = new Map(); // slug -> row element
+
+function toggleCompare(btn) {
+  const slug = btn.dataset.racquet;
+  // find the row — search both tbodies
+  const row = document.querySelector(`[data-racquet="${slug}"]`)?.closest('tr');
+  if (!row) return;
+
+  if (compareSet.has(slug)) {
+    compareSet.delete(slug);
+    btn.classList.remove('in-compare');
+    btn.textContent = '+CMP';
+    // also unmark any other CMP buttons for same slug
+    document.querySelectorAll(`.cmp-btn[data-racquet="${slug}"]`).forEach(b => {
+      b.classList.remove('in-compare'); b.textContent = '+CMP';
+    });
+  } else {
+    if (compareSet.size >= 4) {
+      alert('Maximum 4 racquets in compare. Remove one first.');
+      return;
+    }
+    compareSet.set(slug, row);
+    document.querySelectorAll(`.cmp-btn[data-racquet="${slug}"]`).forEach(b => {
+      b.classList.add('in-compare'); b.textContent = '✓CMP';
+    });
+  }
+  updateCmpBadge();
+}
+
+function removeFromCompare(slug) {
+  compareSet.delete(slug);
+  document.querySelectorAll(`.cmp-btn[data-racquet="${slug}"]`).forEach(b => {
+    b.classList.remove('in-compare'); b.textContent = '+CMP';
+  });
+  updateCmpBadge();
+  renderCompare();
+}
+
+function updateCmpBadge() {
+  const el = document.getElementById('cmp-count');
+  el.textContent = compareSet.size;
+  el.classList.toggle('has-count', compareSet.size > 0);
+}
+
+// spec definitions: [label, cellIndex (in original table), type, higherIsBetter]
+// cellIndex is 0-based in the TR (0=star, 1=cmp, 2=series, 3=model, 4=year, 5=head, 6=length, 7=weight, 8=balance, 9=RA, 10=SW, 11=beam, 12=pattern, 13=level, 14=style, 15=price, 16=best-price, 17=endorser, 18=notes)
+const SPECS = [
+  { label: 'Series',         idx: 2,  type: 'text',   diff: false },
+  { label: 'Year',           idx: 4,  type: 'num',    diff: false },
+  { label: 'Head Size',      idx: 5,  type: 'num',    diff: false },
+  { label: 'Weight (g)',     idx: 7,  type: 'num',    lowerBetter: true },
+  { label: 'Balance',        idx: 8,  type: 'bal',    diff: false },
+  { label: 'Stiffness (RA)', idx: 9,  type: 'num',    lowerBetter: true },
+  { label: 'Swing Weight',   idx: 10, type: 'num',    lowerBetter: true },
+  { label: 'Beam (mm)',      idx: 11, type: 'num',    lowerBetter: true },
+  { label: 'String Pattern', idx: 12, type: 'text',   diff: false },
+  { label: 'Level',          idx: 13, type: 'text',   diff: false },
+  { label: 'Style',          idx: 14, type: 'text',   diff: false },
+  { label: 'MSRP',           idx: 15, type: 'price',  lowerBetter: true },
+  { label: 'Pro Endorser',   idx: 17, type: 'text',   diff: false },
+  { label: 'Notes',          idx: 18, type: 'text',   diff: false },
+];
+
+function getCellVal(row, idx) {
+  const cell = row.cells[idx];
+  return cell ? cell.textContent.trim() : '—';
+}
+
+function renderCompare() {
+  const empty   = document.getElementById('cmp-empty');
+  const content = document.getElementById('cmp-content');
+  const table   = document.getElementById('cmp-table');
+  const radar   = document.getElementById('cmp-radar');
+
+  if (compareSet.size === 0) {
+    empty.style.display = 'block';
+    content.style.display = 'none';
+    return;
+  }
+  empty.style.display = 'none';
+  content.style.display = 'block';
+
+  const slugs = [...compareSet.keys()];
+  const rows  = slugs.map(s => compareSet.get(s));
+
+  // ── Build comparison table ──────────────────────────────────────────
+  let html = '<thead><tr><th class="spec-label">Spec</th>';
+  slugs.forEach(slug => {
+    const row = compareSet.get(slug);
+    const name   = getCellVal(row, 3);
+    const series = getCellVal(row, 2);
+    html += `<th><span class="cmp-model-name">${name}</span><br>
+             <span class="cmp-series-cell" style="font-size:.7rem;color:var(--muted)">${series}</span><br>
+             <button class="cmp-remove" onclick="removeFromCompare('${slug}')">✕ Remove</button></th>`;
+  });
+  html += '</tr></thead><tbody>';
+
+  SPECS.forEach(spec => {
+    const vals = rows.map(r => getCellVal(r, spec.idx));
+    
+    // Determine diff classes
+    let classes = vals.map(() => 'diff-same');
+    if (spec.lowerBetter !== undefined && vals.length > 1) {
+      const nums = vals.map(v => parseFloat(v.replace(/[^0-9.\-]/g, '')));
+      if (nums.every(n => !isNaN(n))) {
+        const best  = spec.lowerBetter ? Math.min(...nums) : Math.max(...nums);
+        const worst = spec.lowerBetter ? Math.max(...nums) : Math.min(...nums);
+        classes = nums.map(n => {
+          if (nums.filter(x => x === best).length === nums.length) return 'diff-same';
+          if (n === best)  return 'diff-best';
+          if (n === worst && nums.length > 2) return 'diff-worst';
+          return 'diff-same';
+        });
+      }
+    }
+
+    html += `<tr><td class="spec-label">${spec.label}</td>`;
+    vals.forEach((v, i) => {
+      html += `<td class="${classes[i]}">${v}</td>`;
+    });
+    html += '</tr>';
+  });
+
+  html += '</tbody>';
+  table.innerHTML = html;
+
+  // ── Build radar charts ──────────────────────────────────────────────
+  radar.innerHTML = '';
+
+  // Derive scores (0–100) from specs for: Power, Spin, Control, Arm-Friendly, Maneuverability
+  function getScores(row) {
+    const ra  = parseFloat(getCellVal(row, 9))  || 65;
+    const sw  = parseFloat(getCellVal(row, 10)) || 310;
+    const bm  = parseFloat(getCellVal(row, 11)) || 23;
+    const wt  = parseFloat(getCellVal(row, 7))  || 300;
+    const pat = getCellVal(row, 12);
+    const mainCrosses = pat.match(/(\d+)[×x](\d+)/);
+    const mains  = mainCrosses ? parseInt(mainCrosses[1]) : 16;
+    const crosses= mainCrosses ? parseInt(mainCrosses[2]) : 19;
+    const density = mains * crosses;
+
+    const power       = Math.min(100, Math.round(((ra - 58) / 15) * 50 + ((bm - 19) / 10) * 50));
+    const spin        = Math.min(100, Math.round(100 - ((density - 288) / (360 - 288)) * 60));
+    const control     = Math.min(100, Math.round(((70 - ra) / 12) * 50 + ((density - 288) / 72) * 50));
+    const armFriendly = Math.min(100, Math.round(((72 - ra) / 14) * 60 + ((26 - bm) / 7) * 40));
+    const maneuver    = Math.min(100, Math.round(((340 - sw) / 70) * 60 + ((320 - wt) / 50) * 40));
+
+    return [
+      Math.max(0, power),
+      Math.max(0, spin),
+      Math.max(0, control),
+      Math.max(0, armFriendly),
+      Math.max(0, maneuver),
+    ];
+  }
+
+  const LABELS = ['Power', 'Spin', 'Control', 'Arm-\nFriendly', 'Maneuver'];
+  const PALETTE = ['#1d5fa8','#c0392b','#1a7a4a','#6b5ea8','#e8a020'];
+
+  // Single combined radar
+  const container = document.createElement('div');
+  container.className = 'radar-container';
+  const size = Math.min(360, window.innerWidth - 64);
+  const canvas = document.createElement('canvas');
+  canvas.className = 'radar-canvas';
+  canvas.width  = size;
+  canvas.height = size;
+  container.appendChild(canvas);
+  radar.appendChild(container);
+
+  const ctx = canvas.getContext('2d');
+  const cx = size / 2, cy = size / 2, r = size * 0.36;
+  const n = 5;
+  const angles = Array.from({length: n}, (_, i) => (i * 2 * Math.PI / n) - Math.PI / 2);
+
+  // Draw grid
+  ctx.strokeStyle = '#e0dbd0';
+  ctx.lineWidth = 1;
+  [0.25, 0.5, 0.75, 1].forEach(frac => {
+    ctx.beginPath();
+    angles.forEach((a, i) => {
+      const x = cx + Math.cos(a) * r * frac;
+      const y = cy + Math.sin(a) * r * frac;
+      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    });
+    ctx.closePath();
+    ctx.stroke();
+  });
+
+  // Draw axes
+  angles.forEach(a => {
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r);
+    ctx.stroke();
+  });
+
+  // Draw axis labels
+  ctx.fillStyle = '#7a756a';
+  ctx.font = `bold ${Math.round(size * 0.034)}px DM Sans, sans-serif`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  angles.forEach((a, i) => {
+    const labelR = r + size * 0.1;
+    const lx = cx + Math.cos(a) * labelR;
+    const ly = cy + Math.sin(a) * labelR;
+    const lines = LABELS[i].split('\n');
+    lines.forEach((line, li) => {
+      ctx.fillText(line, lx, ly + (li - (lines.length - 1) / 2) * (size * 0.038));
+    });
+  });
+
+  // Draw each racquet's polygon
+  rows.forEach((row, ri) => {
+    const scores = getScores(row);
+    const color  = PALETTE[ri % PALETTE.length];
+    ctx.beginPath();
+    scores.forEach((s, i) => {
+      const x = cx + Math.cos(angles[i]) * r * (s / 100);
+      const y = cy + Math.sin(angles[i]) * r * (s / 100);
+      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    });
+    ctx.closePath();
+    ctx.fillStyle = color + '28';
+    ctx.fill();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // dots
+    scores.forEach((s, i) => {
+      ctx.beginPath();
+      ctx.arc(
+        cx + Math.cos(angles[i]) * r * (s / 100),
+        cy + Math.sin(angles[i]) * r * (s / 100),
+        3, 0, Math.PI * 2
+      );
+      ctx.fillStyle = color;
+      ctx.fill();
+    });
+  });
+
+  // Legend
+  const legend = document.createElement('div');
+  legend.style.cssText = 'display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:12px;font-size:.75rem;';
+  rows.forEach((row, ri) => {
+    const name  = getCellVal(row, 3);
+    const color = PALETTE[ri % PALETTE.length];
+    const item  = document.createElement('span');
+    item.style.cssText = `display:flex;align-items:center;gap:5px;font-weight:600;color:${color}`;
+    item.innerHTML = `<span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${color}"></span>${name}`;
+    legend.appendChild(item);
+  });
+  container.appendChild(legend);
+}
+
+
+// ── HEAD SORT & FILTER ───────────────────────────────────────────────────────
+let headSortCol = -1, headSortDir = 1;
+function sortHeadTable(col) {
+  const tbody = document.getElementById('headBody');
+  const rows = [...tbody.querySelectorAll('tr')];
+  headSortDir = (headSortCol === col) ? -headSortDir : 1;
+  headSortCol = col;
+  rows.sort((a, b) => {
+    const aT = a.cells[col]?.textContent.trim() || '';
+    const bT = b.cells[col]?.textContent.trim() || '';
+    const aN = parseFloat(aT.replace(/[^0-9.\-]/g, ''));
+    const bN = parseFloat(bT.replace(/[^0-9.\-]/g, ''));
+    if (!isNaN(aN) && !isNaN(bN)) return (aN - bN) * headSortDir;
+    return aT.localeCompare(bT) * headSortDir;
+  });
+  rows.forEach(r => tbody.appendChild(r));
+  document.querySelectorAll('#headTable thead th').forEach((th, i) => {
+    th.classList.remove('sorted-asc', 'sorted-desc');
+    if (i === col) th.classList.add(headSortDir === 1 ? 'sorted-asc' : 'sorted-desc');
+  });
+}
+
+function applyHeadFilters() {
+  const series = document.getElementById('filter-series').value.toLowerCase();
+  const head   = document.getElementById('filter-head').value;
+  const level  = document.getElementById('filter-level').value.toLowerCase();
+  const style  = document.getElementById('filter-style').value.toLowerCase();
+  const search   = document.getElementById('search-box').value.toLowerCase();
+  const endorser = document.getElementById('filter-endorser').value.toLowerCase();
+  document.querySelectorAll('#headBody tr').forEach(row => {
+    const rowSeries = (row.dataset.series || '').toLowerCase();
+    const rowHead   = (row.dataset.head  || '');
+    const rowLevel  = (row.dataset.level  || '').toLowerCase();
+    const rowStyle  = (row.dataset.style  || '').toLowerCase();
+    const rowText   = row.textContent.toLowerCase();
+    const ok = (!series || rowSeries.includes(series))
+            && (!head   || rowHead === head)
+            && (!level  || rowLevel.includes(level))
+            && (!style  || rowStyle.includes(style))
+            && (!search   || rowText.includes(search))
+            && (!endorser || (row.cells[17] && row.cells[17].textContent.toLowerCase().includes(endorser)));
+    row.classList.toggle('hidden', !ok);
+  });
+}
+
+</script>
+</body>
+</html>
